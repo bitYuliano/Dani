@@ -65,6 +65,7 @@
   </script>
 
   <style>
+    /* Estilos base y utilidades de diseño editorial y Genially-like */
     body {
       background-color: #f4ede4;
       color: #2b2422;
@@ -72,6 +73,7 @@
       overflow-x: hidden;
     }
 
+    /* Animaciones de aparición por Scroll */
     .reveal {
       opacity: 0;
       transform: translateY(18px);
@@ -82,6 +84,7 @@
       transform: translateY(0);
     }
 
+    /* Marco punteado interactivo sutil para carga de imágenes */
     .placeholder-slot {
       background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%237c203333' stroke-width='1.5' stroke-dasharray='6%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
       transition: all 0.3s ease;
@@ -100,10 +103,12 @@
       transform: translateY(-2px);
     }
 
+    /* Resplandor dorado para sección Universo Dani */
     .gold-radial-glow {
       background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.22) 0%, rgba(231, 200, 112, 0.06) 40%, rgba(13, 16, 21, 0) 72%);
     }
 
+    /* Barra de desplazamiento estilizada */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -131,14 +136,17 @@
     </div>
   </div>
 
+  <!-- NAVEGACIÓN FIJA SUPERIOR (GLASSMORPHISM) -->
   <!-- NAVEGACIÓN FIJA SUPERIOR -->
   <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 backdrop-blur-md bg-brand-beige/90 border-b border-brand-vinotinto/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
           <div class="w-9 h-9 rounded-xl bg-brand-vinotinto flex items-center justify-center text-brand-naranjaLight shadow-sm group-hover:bg-brand-naranja group-hover:text-white transition-colors">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 1.5L14.6 8.8L22 11.5L14.6 14.2L12 21.5L9.4 14.2L2 11.5L9.4 8.8L12 1.5Z"/>
+            <!-- Isotipo oficial: Arco superior + Punto central -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+              <path d="M3.5 16.5C5.2 10.8 8.3 8 12 8C15.7 8 18.8 10.8 20.5 16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="12" cy="15.5" r="3.2" fill="currentColor"/>
             </svg>
           </div>
           <div class="leading-none">
@@ -159,12 +167,14 @@
           <a href="#galeria" class="nav-link px-3.5 py-2 rounded-full text-xs font-medium text-brand-texto/80 hover:text-brand-vinotinto hover:bg-brand-vinotinto/5 transition-all">Galería de Arte</a>
         </nav>
 
+        <!-- Botón de Modo Presentación / Créditos -->
         <div class="flex items-center gap-2">
           <button onclick="openCreditsModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium bg-brand-vinotinto text-brand-beige hover:bg-brand-vinotintoDark transition-all shadow-sm">
             <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-brand-naranjaLight"></i>
             <span>Ficha Académica</span>
           </button>
 
+          <!-- Botón Menú Móvil -->
           <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-brand-vinotinto hover:bg-brand-vinotinto/10 active:scale-95 transition-all" aria-label="Abrir menú">
             <i data-lucide="menu" class="w-6 h-6"></i>
           </button>
@@ -172,6 +182,7 @@
       </div>
     </div>
 
+    <!-- Menú Desplegable Móvil -->
     <div id="mobile-menu" class="hidden lg:hidden bg-brand-beige/95 backdrop-blur-lg border-b border-brand-vinotinto/15 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
       <a href="#inicio" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Inicio</a>
       <a href="#historia" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Historia y Marca</a>
@@ -189,12 +200,14 @@
        SECCIÓN 1: HERO / INICIO
   ====================================================================== -->
   <section id="inicio" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
+    <!-- Elementos decorativos de fondo -->
     <div class="absolute top-20 right-[-8%] w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-brand-naranja/10 blur-3xl pointer-events-none"></div>
     <div class="absolute bottom-10 left-[-5%] w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-brand-vinotinto/10 blur-3xl pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
         
+        <!-- Columna Izquierda: Identidad y Propuesta -->
         <div class="lg:col-span-7 space-y-5 sm:space-y-6 reveal">
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-vinotinto/10 border border-brand-vinotinto/15 text-brand-vinotinto text-[11px] sm:text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-brand-naranja animate-pulse shrink-0"></span>
@@ -202,11 +215,13 @@
           </div>
 
           <div class="space-y-1.5 sm:space-y-2 pt-1">
-            <div class="inline-flex items-center gap-2 pl-1 sm:pl-2">
-              <svg class="w-6 h-6 sm:w-7 sm:h-7 text-brand-naranja animate-pulse shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+            <!-- Isotipo oficial: Arco + Punto central (Origen real de Dani) -->
+            <div class="inline-flex items-center gap-2.5 pl-1 sm:pl-2">
+              <svg class="w-8 h-6 text-brand-vinotinto shrink-0" viewBox="0 0 36 24" fill="none">
+                <path d="M4 19C6.8 10.5 11.8 6.5 18 6.5C24.2 6.5 29.2 10.5 32 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="18" cy="17.5" r="4.2" fill="#dd7a22"/>
               </svg>
-              <span class="text-[11px] font-medium text-brand-naranja/90 tracking-wide">Estrella guía · Origen luminoso de Dani</span>
+              <span class="text-[11px] font-medium text-brand-vinotinto/80 tracking-wide">Isotipo oficial · Origen de la silueta de Dani</span>
             </div>
             <h1 class="font-script text-5xl sm:text-7xl lg:text-8xl text-brand-vinotinto leading-none">
               Juanita Peláez
@@ -217,7 +232,7 @@
           </div>
 
           <p class="text-sm sm:text-lg text-brand-texto/85 max-w-2xl leading-relaxed">
-            Salud visual con calidez familiar desde el <strong class="text-brand-vinotinto font-semibold">Barrio Las Ferias en Ibagué</strong>. De la estrella que corona nuestra identidad nace nuestra mascota 3D: <span class="inline-block px-2.5 py-0.5 rounded-lg bg-dani-negro text-dani-brillo font-medium text-xs sm:text-sm mt-1 sm:mt-0">«Dani: Enciende tu mirada»</span>.
+            Salud visual con calidez familiar desde el <strong class="text-brand-vinotinto font-semibold">Barrio Las Ferias en Ibagué</strong>. Del arco y punto que coronan nuestra identidad nace nuestra mascota 3D: <span class="inline-block px-2.5 py-0.5 rounded-lg bg-dani-negro text-dani-brillo font-medium text-xs sm:text-sm mt-1 sm:mt-0">«Dani: Enciende tu mirada»</span>.
           </p>
 
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
@@ -231,6 +246,7 @@
             </a>
           </div>
 
+          <!-- Tarjeta de Autoría Académica -->
           <div class="pt-4">
             <div class="inline-flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-brand-beigeDark/70 border border-brand-vinotinto/10">
               <div class="w-10 h-10 rounded-xl bg-brand-naranja/15 flex items-center justify-center text-brand-naranja">
@@ -244,20 +260,16 @@
           </div>
         </div>
 
-        <!-- Columna Derecha: [IMAGEN 1 - LOGOTIPO OFICIAL] -->
+        <!-- Columna Derecha: Contenedor Sutil para Logotipo Oficial -->
         <div class="lg:col-span-5 reveal">
           <div class="bg-white/75 backdrop-blur-sm p-5 sm:p-6 rounded-3xl shadow-xl border border-brand-vinotinto/10">
+            <!-- Contenedor Interactivo Discreto para Subir / Previsualizar Logo -->
             <div id="slot-logo-container" onclick="triggerFileUpload('input-logo')" class="placeholder-slot cursor-pointer rounded-2xl bg-brand-beige/45 p-6 min-h-[290px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
-              
-              <!-- =======================================================
-                   IMAGEN 1: LOGOTIPO OFICIAL
-                   Cambia el atributo src o edita RUTAS_IMAGENES.logoOficial en el script
-              ======================================================== -->
               <img 
                 id="preview-logo" 
                 src="Logo.png" 
                 alt="Logotipo Juanita Peláez Visión" 
-                class="w-full h-full max-h-64 object-contain z-10 transition-transform duration-300 group-hover:scale-[1.02]"
+                class="w-full h-full max-h-64 object-contain z-10 transition-transform duration-300 group-hover:scale-[1.02]" 
                 onerror="this.classList.add('hidden'); document.getElementById('placeholder-logo-info').classList.remove('hidden');"
                 onload="this.classList.remove('hidden'); document.getElementById('placeholder-logo-info').classList.add('hidden');"
               />
@@ -265,6 +277,12 @@
               <div id="placeholder-logo-info" class="hidden space-y-2.5 z-10">
                 <div class="w-10 h-10 mx-auto rounded-xl bg-brand-vinotinto/10 text-brand-vinotinto flex items-center justify-center group-hover:bg-brand-naranja group-hover:text-white transition-colors">
                   <i data-lucide="upload" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-medium text-brand-vinotinto text-sm">Subir logotipo oficial</h3>
+                  <p class="text-[11px] text-brand-texto/60 mt-0.5">Ruta esperada: <code class="text-brand-vinotinto">Logo.png</code></p>
+                </div>
+              </div>
               <input type="file" id="input-logo" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-logo', 'placeholder-logo-info', 'Logotipo oficial cargado')">
             </div>
 
@@ -288,6 +306,7 @@
   <section id="historia" class="py-20 lg:py-28 bg-brand-beigeDark/45 border-y border-brand-vinotinto/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
       
+      <!-- Encabezado de Sección -->
       <div class="max-w-3xl mx-auto text-center space-y-3 reveal">
         <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-naranja">Origen y Propósito</span>
         <h2 class="text-3xl sm:text-4xl font-bold text-brand-vinotinto tracking-tight">
@@ -298,7 +317,7 @@
         </p>
       </div>
 
-      <!-- SELECTOR INTERACTIVO DE SIGNIFICADO DEL NOMBRE -->
+      <!-- BLOQUE 2A: SELECTOR INTERACTIVO DE SIGNIFICADO DEL NOMBRE -->
       <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-brand-vinotinto/10 reveal">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-brand-beigeDark">
           <div>
@@ -310,6 +329,7 @@
           </span>
         </div>
 
+        <!-- Botones Interactivos del Nombre -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
           <button onclick="selectNamePart('juanita')" id="btn-name-juanita" class="name-tab active p-5 rounded-2xl border-2 border-brand-vinotinto bg-brand-vinotinto text-white text-left transition-all shadow-md">
             <span class="text-[11px] uppercase tracking-widest opacity-80 block mb-1">01 · Origen Humano</span>
@@ -327,6 +347,7 @@
           </button>
         </div>
 
+        <!-- Panel Dinámico de Explicación -->
         <div id="name-detail-panel" class="p-6 sm:p-8 rounded-2xl bg-brand-beige/70 border border-brand-vinotinto/10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-8 space-y-2.5">
             <div class="inline-flex items-center gap-2 text-brand-vinotinto font-bold text-sm">
@@ -345,9 +366,10 @@
         </div>
       </div>
 
-      <!-- LÍNEA DE TIEMPO REAL + SERVICIOS + FOTOGRAFÍA SEDE -->
+      <!-- BLOQUE 2B: LÍNEA DE TIEMPO REAL + SERVICIOS + FOTOGRAFÍA SEDE -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
         
+        <!-- Cronología Real y Portafolio (7 cols) -->
         <div class="lg:col-span-7 space-y-8">
           <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-brand-vinotinto/10 space-y-6">
             <h3 class="text-xl font-bold text-brand-vinotinto flex items-center gap-2.5">
@@ -379,6 +401,7 @@
             </div>
           </div>
 
+          <!-- Grid de Servicios y Productos -->
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
             <div class="bg-white p-4 rounded-2xl border border-brand-vinotinto/10 flex flex-col gap-2">
               <i data-lucide="glasses" class="w-5 h-5 text-brand-vinotinto"></i>
@@ -398,19 +421,14 @@
           </div>
         </div>
 
-        <!-- Columna Derecha: [IMAGEN 2 - FOTOGRAFÍA SEDE LAS FERIAS] -->
+        <!-- Fotografía Sede Física Barrio Las Ferias (5 cols) -->
         <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl shadow-md border border-brand-vinotinto/10 space-y-3">
           <div onclick="triggerFileUpload('input-sede')" class="placeholder-slot cursor-pointer rounded-2xl bg-brand-beige/45 p-6 min-h-[320px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
-            
-            <!-- =======================================================
-                 IMAGEN 2: FOTOGRAFÍA SEDE BARRIO LAS FERIAS
-                 Cambia el atributo src o edita RUTAS_IMAGENES.sedeLasFerias en el script
-            ======================================================== -->
             <img 
               id="preview-sede" 
               src="Local01.jpeg" 
               alt="Sede Barrio Las Ferias Ibagué" 
-              class="w-full h-72 object-cover rounded-xl z-10"
+              class="w-full h-72 object-cover rounded-xl z-10" 
               onerror="this.classList.add('hidden'); document.getElementById('placeholder-sede-info').classList.remove('hidden');"
               onload="this.classList.remove('hidden'); document.getElementById('placeholder-sede-info').classList.add('hidden');"
             />
@@ -422,7 +440,7 @@
               <div>
                 <h4 class="font-medium text-brand-vinotinto text-sm">Fotografía sede Las Ferias</h4>
                 <p class="text-[11px] text-brand-texto/60 mt-0.5">
-                  Ruta esperada: <code class="text-brand-vinotinto">assets/img/sede-las-ferias.jpg</code>
+                  Ruta esperada: <code class="text-brand-vinotinto">Local01.jpeg</code>
                 </p>
               </div>
             </div>
@@ -437,7 +455,7 @@
 
       </div>
 
-      <!-- PESTAÑAS INTERACTIVAS DE BUYER PERSONAS -->
+      <!-- BLOQUE 2C: PESTAÑAS INTERACTIVAS DE BUYER PERSONAS -->
       <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-brand-vinotinto/10 reveal">
         <div class="max-w-2xl mb-8">
           <span class="text-xs font-bold uppercase tracking-wider text-brand-naranja">Segmentación de Audiencia</span>
@@ -445,6 +463,7 @@
           <p class="text-sm text-brand-texto/75 mt-1">Explora cómo nuestra propuesta de valor y la mascota Dani conectan con cada perfil de usuario.</p>
         </div>
 
+        <!-- Tabs de Perfiles -->
         <div class="flex flex-wrap gap-2.5 mb-8" role="tablist">
           <button onclick="selectBuyerPersona('familias')" id="tab-bp-familias" class="bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-vinotinto text-white shadow-sm transition-all">
             👨‍👩‍👧‍👦 Familias Ibaguereñas
@@ -460,6 +479,7 @@
           </button>
         </div>
 
+        <!-- Contenido Dinámico del Buyer Persona -->
         <div id="bp-content" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-brand-beige/55 p-6 sm:p-8 rounded-2xl border border-brand-vinotinto/10">
           <div class="md:col-span-7 space-y-3">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-naranja/15 text-brand-naranja text-xs font-bold">
@@ -507,6 +527,7 @@
         </p>
       </div>
 
+      <!-- INSPECTOR INTERACTIVO DE PALETA DE COLORES -->
       <div class="space-y-6 reveal">
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-bold text-brand-vinotinto flex items-center gap-2">
@@ -517,6 +538,7 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Color 1: Vinotinto -->
           <button onclick="copyColorHex('#7c2033', 'Vinotinto Institucional')" class="group text-left bg-white rounded-3xl p-4 shadow-sm border border-brand-vinotinto/10 hover:shadow-xl hover:-translate-y-1 transition-all">
             <div class="h-28 rounded-2xl bg-[#7c2033] mb-4 flex items-end justify-between p-3 text-white">
               <span class="text-xs font-mono font-bold bg-black/25 px-2.5 py-1 rounded-lg">#7c2033</span>
@@ -526,6 +548,7 @@
             <p class="text-xs text-brand-texto/75 mt-1 leading-relaxed">Confianza, seriedad clínica, trayectoria y respaldo familiar.</p>
           </button>
 
+          <!-- Color 2: Naranja -->
           <button onclick="copyColorHex('#dd7a22', 'Naranja Calidez')" class="group text-left bg-white rounded-3xl p-4 shadow-sm border border-brand-vinotinto/10 hover:shadow-xl hover:-translate-y-1 transition-all">
             <div class="h-28 rounded-2xl bg-[#dd7a22] mb-4 flex items-end justify-between p-3 text-white">
               <span class="text-xs font-mono font-bold bg-black/20 px-2.5 py-1 rounded-lg">#dd7a22</span>
@@ -535,6 +558,7 @@
             <p class="text-xs text-brand-texto/75 mt-1 leading-relaxed">Energía vital, cercanía humana, optimismo y calidez en el servicio.</p>
           </button>
 
+          <!-- Color 3: Beige -->
           <button onclick="copyColorHex('#f4ede4', 'Beige Acogedor')" class="group text-left bg-white rounded-3xl p-4 shadow-sm border border-brand-vinotinto/10 hover:shadow-xl hover:-translate-y-1 transition-all">
             <div class="h-28 rounded-2xl bg-[#f4ede4] border border-brand-vinotinto/15 mb-4 flex items-end justify-between p-3 text-brand-vinotinto">
               <span class="text-xs font-mono font-bold bg-brand-vinotinto/10 px-2.5 py-1 rounded-lg">#f4ede4</span>
@@ -544,6 +568,7 @@
             <p class="text-xs text-brand-texto/75 mt-1 leading-relaxed">Calma visual, limpieza orgánica y entorno acogedor sin fatiga ocular.</p>
           </button>
 
+          <!-- Color 4: Dorado Dani -->
           <button onclick="copyColorHex('#d4af37', 'Dorado Dani 3D')" class="group text-left bg-dani-negro rounded-3xl p-4 shadow-sm border border-dani-dorado/30 hover:shadow-xl hover:-translate-y-1 transition-all">
             <div class="h-28 rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#e7c870] mb-4 flex items-end justify-between p-3 text-dani-negro">
               <span class="text-xs font-mono font-bold bg-white/40 px-2.5 py-1 rounded-lg">#d4af37</span>
@@ -553,6 +578,7 @@
             <p class="text-xs text-dani-marfil/75 mt-1 leading-relaxed">Claridad visual, destello de luz, guía cálida y valor premium 3D.</p>
           </button>
 
+          <!-- Color 5: Negro Profundo Dani -->
           <button onclick="copyColorHex('#0d1015', 'Negro Escenario 3D')" class="group text-left bg-dani-negro rounded-3xl p-4 shadow-sm border border-dani-dorado/30 hover:shadow-xl hover:-translate-y-1 transition-all">
             <div class="h-28 rounded-2xl bg-[#0d1015] border border-white/15 mb-4 flex items-end justify-between p-3 text-dani-marfil">
               <span class="text-xs font-mono font-bold bg-white/10 px-2.5 py-1 rounded-lg">#0d1015</span>
@@ -564,9 +590,11 @@
         </div>
       </div>
 
+      <!-- COMPARADOR / VISOR TIPOGRÁFICO EN VIVO -->
       <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-brand-vinotinto/10 reveal">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
+          <!-- Explicación y Controles -->
           <div class="lg:col-span-5 space-y-5">
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-brand-naranja">Arquitectura Tipográfica</span>
@@ -576,6 +604,7 @@
               </p>
             </div>
 
+            <!-- Inputs Interactivos de Prueba en Vivo -->
             <div class="space-y-3 bg-brand-beige/60 p-4 rounded-2xl border border-brand-vinotinto/10">
               <label class="block text-xs font-bold text-brand-vinotinto uppercase tracking-wider">
                 Prueba la combinación tipográfica en vivo:
@@ -594,10 +623,13 @@
             </div>
           </div>
 
+          <!-- Lienzo de Previsualización Tipográfica -->
           <div class="lg:col-span-7">
             <div id="typo-canvas" class="rounded-3xl bg-gradient-to-br from-brand-beige to-brand-beigeDark/70 p-8 sm:p-12 border border-brand-vinotinto/15 text-center relative overflow-hidden min-h-[280px] flex flex-col items-center justify-center">
-              <svg class="w-8 h-8 text-brand-naranja mb-2 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+              <!-- Isotipo oficial: Arco + Punto central -->
+              <svg class="w-12 h-8 text-brand-vinotinto mb-1" viewBox="0 0 44 28" fill="none">
+                <path d="M5 23C8.5 12 14.5 7 22 7C29.5 7 35.5 12 39 23" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+                <circle cx="22" cy="20.5" r="5" fill="#dd7a22"/>
               </svg>
 
               <p id="typo-script-preview" class="font-script text-5xl sm:text-6xl lg:text-7xl text-brand-vinotinto leading-tight break-words max-w-full">
@@ -608,7 +640,7 @@
               </p>
 
               <div class="mt-8 pt-4 border-t border-brand-vinotinto/10 flex flex-wrap justify-center gap-4 text-[11px] text-brand-texto/65">
-                <span>Estrella Superior: Chispa de luz (Dani)</span>
+                <span>Isotipo: Arco + Punto (Dani)</span>
                 <span>•</span>
                 <span>Script: Cercanía</span>
                 <span>•</span>
@@ -642,11 +674,11 @@
         </h2>
 
         <p class="text-dani-marfil/80 text-sm sm:text-base leading-relaxed">
-          <strong>Dani nace directamente de la estrella que corona el logotipo de Juanita Peláez Visión.</strong> Aquel destello superior cobra vida en 3D con estética dorada luminosa (<code class="text-dani-dorado">#d4af37</code> / <code class="text-dani-brillo">#e7c870</code>) sobre escenario oscuro (<code class="text-dani-brillo">#0d1015</code>), simbolizando la guía cálida que ilumina la salud visual de toda la familia.
+          <strong>Dani nace directamente del arco y el punto central del logotipo de Juanita Peláez Visión.</strong> Ese isotipo geométrico cobra vida en 3D con estética dorada luminosa (<code class="text-dani-dorado">#d4af37</code> / <code class="text-dani-brillo">#e7c870</code>) sobre escenario oscuro (<code class="text-dani-brillo">#0d1015</code>), simbolizando la guía cálida que ilumina la salud visual de toda la familia.
         </p>
       </div>
 
-      <!-- ESCENARIO PRINCIPAL DE DANI: [IMAGEN 3 - RENDER PRINCIPAL 3D] + ATRIBUTOS -->
+      <!-- ESCENARIO PRINCIPAL DE DANI: RENDER + ATRIBUTOS -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
         
         <div class="lg:col-span-7">
@@ -654,29 +686,26 @@
             <div onclick="triggerFileUpload('input-dani-hero')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro/80 p-6 min-h-[360px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
               <div class="w-40 h-40 rounded-full bg-dani-dorado/10 blur-2xl absolute animate-pulse-glow pointer-events-none"></div>
 
-              <!-- =======================================================
-                   IMAGEN 3: RENDER PRINCIPAL 3D DE DANI
-                   Cambia el atributo src o edita RUTAS_IMAGENES.daniPrincipal en el script
-              ======================================================== -->
               <img 
                 id="preview-dani-hero" 
                 src="Dani01.jpeg" 
                 alt="Render 3D Dani Enciende tu mirada" 
-                class="w-full h-full max-h-80 object-contain z-10 rounded-xl"
-                onerror="this.classList.add('hidden'); document.getElementById('placeholder-dani-hero-info').classList.remove('hidden');"
-                onload="this.classList.remove('hidden'); document.getElementById('placeholder-dani-hero-info').classList.add('hidden');"
+                class="w-full h-full max-h-80 object-contain z-10 rounded-xl" 
+                onerror="this.classList.add('hidden'); document.getElementById('placeholder-dani-hero-info').classList.remove('hidden');" 
+                onload="this.classList.remove('hidden'); document.getElementById('placeholder-dani-hero-info').classList.add('hidden');" 
               />
 
               <div id="placeholder-dani-hero-info" class="hidden space-y-3 z-10 max-w-sm">
-                <div class="w-11 h-11 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center border border-dani-dorado/30 group-hover:scale-105 transition-transform">
-                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                <div class="w-12 h-11 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center border border-dani-dorado/30 group-hover:scale-105 transition-transform">
+                  <svg class="w-6 h-5" viewBox="0 0 36 24" fill="none">
+                    <path d="M4 19C6.8 10.5 11.8 6.5 18 6.5C24.2 6.5 29.2 10.5 32 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                    <circle cx="18" cy="17.5" r="4.2" fill="currentColor"/>
                   </svg>
                 </div>
                 <div>
                   <h3 class="text-sm font-semibold text-white">Render principal de Dani</h3>
                   <p class="text-[11px] text-dani-marfil/60 mt-1">
-                    Ruta esperada: <code class="text-dani-brillo">assets/img/dani-3d-principal.png</code>
+                    Ruta esperada: <code class="text-dani-brillo">Dani01.jpeg</code>
                   </p>
                 </div>
               </div>
@@ -684,24 +713,26 @@
             </div>
 
             <div class="mt-3 flex items-center justify-between text-[11px] text-dani-marfil/55 px-1">
-              <span>Nacido de la estrella del logotipo · Luz dorada (#d4af37)</span>
+              <span>Nacido del arco y punto del logotipo · Luz dorada (#d4af37)</span>
               <button onclick="openSlotSpecsModal(3)" class="text-dani-brillo/90 font-medium hover:underline">Especificaciones 3D</button>
             </div>
           </div>
         </div>
 
+        <!-- Pilares Conceptuales de Dani -->
         <div class="lg:col-span-5 space-y-5">
           <div class="p-6 rounded-2xl bg-dani-superficie border border-dani-dorado/20 space-y-2">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                <svg class="w-6 h-5" viewBox="0 0 36 24" fill="none">
+                  <path d="M4 19C6.8 10.5 11.8 6.5 18 6.5C24.2 6.5 29.2 10.5 32 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="18" cy="17.5" r="4.2" fill="currentColor"/>
                 </svg>
               </div>
-              <h4 class="font-bold text-white text-base">1. Origen: La Estrella del Logotipo</h4>
+              <h4 class="font-bold text-white text-base">1. Origen: El Arco y Punto del Logotipo</h4>
             </div>
             <p class="text-xs sm:text-sm text-dani-marfil/75 leading-relaxed">
-              Dani no es un elemento externo: surge literalmente de la estrella luminosa situada en la parte superior del logotipo de Juanita Peláez Visión, dotando al isotipo de personalidad, movimiento y voz propia.
+              Dani surge literalmente de la morfología del logotipo de Juanita Peláez Visión: el círculo central da forma a su cabeza con gafas redondas y el arco superior se convierte en su aureola luminosa dorada.
             </p>
           </div>
 
@@ -739,6 +770,7 @@
             <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Storyboard Interactivo de 5 Actos</h3>
           </div>
 
+          <!-- Controles de Reproducción -->
           <div class="flex items-center justify-between sm:justify-end gap-2.5">
             <button onclick="prevStoryAct()" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 active:scale-95 text-dani-marfil border border-white/10 transition-all" aria-label="Acto anterior">
               <i data-lucide="chevron-left" class="w-5 h-5"></i>
@@ -753,6 +785,7 @@
           </div>
         </div>
 
+        <!-- Barra de Progreso y Selector de los 5 Actos -->
         <div class="space-y-3">
           <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
             <div id="story-progress-bar" class="h-full bg-gradient-to-r from-dani-dorado to-dani-brillo transition-all duration-500" style="width: 20%;"></div>
@@ -782,12 +815,17 @@
           </div>
         </div>
 
+        <!-- Escenario Visual Dinámico del Acto Seleccionado (Con Soporte Swipe Táctil) -->
         <div id="story-stage-card" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-dani-negro/85 p-5 sm:p-8 rounded-2xl border border-white/10 touch-pan-y select-none">
+          <!-- Visualizador SVG Animado de la Escena -->
           <div class="lg:col-span-5 flex flex-col items-center justify-center min-h-[200px] sm:min-h-[220px] rounded-2xl bg-gradient-to-b from-dani-superficie to-dani-negro border border-dani-dorado/20 p-5 sm:p-6 relative overflow-hidden">
-            <div id="story-visual-svg" class="w-full flex items-center justify-center transition-all duration-500"></div>
+            <div id="story-visual-svg" class="w-full flex items-center justify-center transition-all duration-500">
+              <!-- Se actualiza dinámicamente vía JS -->
+            </div>
             <span class="sm:hidden text-[10px] text-dani-marfil/45 mt-2">Desliza ← o → para cambiar de acto</span>
           </div>
 
+          <!-- Descripción Narrativa y Dirección de Cámara -->
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-2.5">
               <span id="story-act-badge" class="px-3 py-1 rounded-full bg-dani-dorado text-dani-negro text-xs font-bold">
@@ -799,11 +837,11 @@
             </div>
 
             <h4 id="story-act-title" class="text-2xl font-bold text-white">
-              El Despertar: La primera chispa dorada
+              El Despertar: El arco y punto cobran vida
             </h4>
 
             <p id="story-act-desc" class="text-sm sm:text-base text-dani-marfil/85 leading-relaxed">
-              En un entorno oscuro y ligeramente desenfocado (#0d1015), Dani emerge suavemente encendiendo una chispa dorada cálida en su interior.
+              En un entorno oscuro (#0d1015), el arco y punto central del logotipo de Juanita Peláez Visión se iluminan (#d4af37) y se transforman en Dani, encendiendo la chispa de claridad visual.
             </p>
 
             <div class="p-4 rounded-xl bg-white/5 border border-dani-dorado/20 flex items-start gap-3">
@@ -811,7 +849,7 @@
               <div class="text-xs">
                 <span class="font-bold text-dani-brillo uppercase tracking-wider block">Voz en Off / Mensaje Clave:</span>
                 <p id="story-act-quote" class="text-dani-marfil/90 italic mt-0.5">
-                  «A veces el mundo parece perder nitidez... hasta que una nueva luz enciende tu mirada.»
+                  «Del símbolo que corona nuestra mirada... nace una nueva luz para iluminar la tuya.»
                 </p>
               </div>
             </div>
@@ -828,6 +866,7 @@
   <section id="estrategia" class="py-20 lg:py-28 bg-brand-beige">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
       
+      <!-- BLOQUE 5A: MATRIZ DE TENDENCIAS (PASADO, PRESENTE, FUTURO) -->
       <div class="space-y-10 reveal">
         <div class="max-w-3xl mx-auto text-center space-y-3">
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-naranja">Prospectiva Estratégica</span>
@@ -839,6 +878,7 @@
           </p>
         </div>
 
+        <!-- Filtros de la Matriz -->
         <div class="flex flex-wrap justify-center gap-2.5">
           <button onclick="filterTrends('all')" id="trend-filter-all" class="trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-brand-vinotinto text-white shadow-sm transition-all">
             Vista Completa (3 Horizontes)
@@ -854,8 +894,10 @@
           </button>
         </div>
 
+        <!-- Tarjetas de la Matriz de Tendencias -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           
+          <!-- Columna Pasado -->
           <div data-trend="pasado" class="trend-card bg-white rounded-3xl p-7 border border-brand-vinotinto/10 shadow-sm flex flex-col justify-between space-y-6 transition-all">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -879,6 +921,7 @@
             </div>
           </div>
 
+          <!-- Columna Presente -->
           <div data-trend="presente" class="trend-card bg-white rounded-3xl p-7 border-2 border-brand-naranja shadow-md flex flex-col justify-between space-y-6 transition-all">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -897,11 +940,12 @@
               </div>
               <div class="flex items-center gap-2 text-brand-texto/85 font-medium">
                 <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-naranja"></i>
-                <span>Identidad coronada por la estrella guía</span>
+                <span>Identidad coronada por el arco y punto guía</span>
               </div>
             </div>
           </div>
 
+          <!-- Columna Futuro -->
           <div data-trend="futuro" class="trend-card bg-dani-negro text-dani-marfil rounded-3xl p-7 border border-dani-dorado/40 shadow-xl flex flex-col justify-between space-y-6 transition-all">
             <div class="space-y-4">
               <div class="flex items-center justify-between">
@@ -928,6 +972,7 @@
         </div>
       </div>
 
+      <!-- BLOQUE 5B: LABORATORIO INTERACTIVO DE LEYES DE LA GESTALT -->
       <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-brand-vinotinto/10 space-y-8 reveal">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-brand-beigeDark pb-6">
           <div>
@@ -942,6 +987,7 @@
           </span>
         </div>
 
+        <!-- Botones de las 4 Leyes de la Gestalt -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <button onclick="selectGestalt('figura-fondo')" id="gestalt-btn-figura-fondo" class="gestalt-btn p-4 rounded-2xl bg-brand-vinotinto text-white text-left transition-all shadow-md">
             <span class="text-[11px] uppercase tracking-wider opacity-80 block">Principio 01</span>
@@ -964,9 +1010,14 @@
           </button>
         </div>
 
+        <!-- Lienzo Demostrativo Gestalt -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-brand-beige/50 p-6 sm:p-8 rounded-2xl border border-brand-vinotinto/10">
-          <div id="gestalt-diagram-box" class="lg:col-span-6 rounded-2xl bg-dani-negro p-6 min-h-[260px] flex items-center justify-center relative overflow-hidden shadow-inner"></div>
+          <!-- Diagrama SVG Interactivo -->
+          <div id="gestalt-diagram-box" class="lg:col-span-6 rounded-2xl bg-dani-negro p-6 min-h-[260px] flex items-center justify-center relative overflow-hidden shadow-inner">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
 
+          <!-- Explicación Teórica y Aplicación a la Marca -->
           <div class="lg:col-span-6 space-y-4">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-naranja/15 text-brand-naranja text-xs font-bold">
               <i data-lucide="eye" class="w-3.5 h-3.5"></i>
@@ -995,7 +1046,7 @@
   </section>
 
   <!-- =====================================================================
-       SECCIÓN 6: GALERÍA DE DIRECCIÓN DE ARTE [IMÁGENES 4, 5 y 6]
+       SECCIÓN 6: GALERÍA DE DIRECCIÓN DE ARTE
   ====================================================================== -->
   <section id="galeria" class="py-20 lg:py-28 bg-brand-beigeDark/50 border-t border-brand-vinotinto/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -1007,7 +1058,7 @@
             Galería de Dirección de Arte de Dani
           </h2>
           <p class="text-sm sm:text-base text-brand-texto/80">
-            Serie completa de planos cinematográficos del personaje 3D. Puedes reemplazar cualquiera de ellos haciendo clic sobre el encuadre o modificando su ruta en el código.
+            Haz clic sobre cada encuadre para cargar los renders 3D del personaje y visualizar la serie completa de planos cinematográficos.
           </p>
         </div>
 
@@ -1017,66 +1068,55 @@
         </button>
       </div>
 
+      <!-- Grid de 3 Planos de Dirección de Arte -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
         
-        <!-- [IMAGEN 4 - PLANO GENERAL] -->
+        <!-- Plano 1: Plano General -->
         <div class="bg-white rounded-3xl p-4 shadow-md border border-brand-vinotinto/10 flex flex-col justify-between space-y-3">
           <div onclick="triggerFileUpload('input-art-1')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro p-6 min-h-[280px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
-            
-            <!-- =======================================================
-                 IMAGEN 4: GALERÍA - PLANO GENERAL
-                 Cambia el atributo src o edita RUTAS_IMAGENES.galeriaPlanoGeneral en el script
-            ======================================================== -->
             <img 
               id="preview-art-1" 
               src="Dani02.jpeg" 
               alt="Plano General Dani 3D" 
-              class="w-full h-64 object-cover rounded-xl z-10"
-              onerror="this.classList.add('hidden'); document.getElementById('placeholder-art-1-info').classList.remove('hidden');"
-              onload="this.classList.remove('hidden'); document.getElementById('placeholder-art-1-info').classList.add('hidden');"
+              class="w-full h-64 object-cover rounded-xl z-10" 
+              onerror="this.classList.add('hidden'); document.getElementById('placeholder-art-1-info').classList.remove('hidden');" 
+              onload="this.classList.remove('hidden'); document.getElementById('placeholder-art-1-info').classList.add('hidden');" 
             />
-
             <div id="placeholder-art-1-info" class="hidden space-y-2 z-10">
               <div class="w-10 h-10 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="maximize" class="w-4 h-4"></i>
               </div>
               <h3 class="text-sm font-medium text-white">Plano general</h3>
               <p class="text-[11px] text-dani-marfil/60">
-                Ruta: <code class="text-dani-brillo">assets/img/dani-plano-general.jpg</code>
+                Ruta esperada: <code class="text-dani-brillo">Dani02.jpeg</code>
               </p>
             </div>
             <input type="file" id="input-art-1" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-art-1', 'placeholder-art-1-info', 'Plano General cargado')">
           </div>
 
           <p class="text-xs text-brand-texto/75 px-1">
-            <strong>Cuerpo completo:</strong> Dani iluminando el entorno oscuro (#0d1015) con su aura dorada.
+            <strong>Cuerpo completo:</strong> Dani iluminando el entorno oscuro (#0d1015) con su aureola dorada.
           </p>
         </div>
 
-        <!-- [IMAGEN 5 - PLANO MEDIO CON GAFAS] -->
+        <!-- Plano 2: Plano Medio con Gafas -->
         <div class="bg-white rounded-3xl p-4 shadow-md border border-brand-vinotinto/10 flex flex-col justify-between space-y-3">
           <div onclick="triggerFileUpload('input-art-2')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro p-6 min-h-[280px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
-            
-            <!-- =======================================================
-                 IMAGEN 5: GALERÍA - PLANO MEDIO
-                 Cambia el atributo src o edita RUTAS_IMAGENES.galeriaPlanoMedio en el script
-            ======================================================== -->
             <img 
               id="preview-art-2" 
               src="Dani03.jpeg" 
               alt="Plano Medio Dani con Gafas" 
-              class="w-full h-64 object-cover rounded-xl z-10"
-              onerror="this.classList.add('hidden'); document.getElementById('placeholder-art-2-info').classList.remove('hidden');"
-              onload="this.classList.remove('hidden'); document.getElementById('placeholder-art-2-info').classList.add('hidden');"
+              class="w-full h-64 object-cover rounded-xl z-10" 
+              onerror="this.classList.add('hidden'); document.getElementById('placeholder-art-2-info').classList.remove('hidden');" 
+              onload="this.classList.remove('hidden'); document.getElementById('placeholder-art-2-info').classList.add('hidden');" 
             />
-
             <div id="placeholder-art-2-info" class="hidden space-y-2 z-10">
               <div class="w-10 h-10 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="glasses" class="w-4 h-4"></i>
               </div>
               <h3 class="text-sm font-medium text-white">Plano medio</h3>
               <p class="text-[11px] text-dani-marfil/60">
-                Ruta: <code class="text-dani-brillo"></code>
+                Ruta esperada: <code class="text-dani-brillo">Dani03.jpeg</code>
               </p>
             </div>
             <input type="file" id="input-art-2" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-art-2', 'placeholder-art-2-info', 'Plano Medio con gafas cargado')">
@@ -1087,30 +1127,24 @@
           </p>
         </div>
 
-        <!-- [IMAGEN 6 - PLANO DETALLE] -->
+        <!-- Plano 3: Primer Plano Iluminación y Textura -->
         <div class="bg-white rounded-3xl p-4 shadow-md border border-brand-vinotinto/10 flex flex-col justify-between space-y-3">
           <div onclick="triggerFileUpload('input-art-3')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro p-6 min-h-[280px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
-            
-            <!-- =======================================================
-                 IMAGEN 6: GALERÍA - PLANO DETALLE
-                 Cambia el atributo src o edita RUTAS_IMAGENES.galeriaPlanoDetalle en el script
-            ======================================================== -->
             <img 
               id="preview-art-3" 
               src="Dani04.jpeg" 
               alt="Primer Plano Textura Dani 3D" 
-              class="w-full h-64 object-cover rounded-xl z-10"
-              onerror="this.classList.add('hidden'); document.getElementById('placeholder-art-3-info').classList.remove('hidden');"
-              onload="this.classList.remove('hidden'); document.getElementById('placeholder-art-3-info').classList.add('hidden');"
+              class="w-full h-64 object-cover rounded-xl z-10" 
+              onerror="this.classList.add('hidden'); document.getElementById('placeholder-art-3-info').classList.remove('hidden');" 
+              onload="this.classList.remove('hidden'); document.getElementById('placeholder-art-3-info').classList.add('hidden');" 
             />
-
             <div id="placeholder-art-3-info" class="hidden space-y-2 z-10">
               <div class="w-10 h-10 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center group-hover:scale-105 transition-transform">
                 <i data-lucide="sun-medium" class="w-4 h-4"></i>
               </div>
               <h3 class="text-sm font-medium text-white">Plano detalle</h3>
               <p class="text-[11px] text-dani-marfil/60">
-                Ruta: <code class="text-dani-brillo">assets/img/dani-plano-detalle.jpg</code>
+                Ruta esperada: <code class="text-dani-brillo">Dani04.jpeg</code>
               </p>
             </div>
             <input type="file" id="input-art-3" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-art-3', 'placeholder-art-3-info', 'Primer Plano cargado')">
@@ -1134,8 +1168,10 @@
         
         <div class="md:col-span-5 space-y-3">
           <div>
-            <svg class="w-5 h-5 text-brand-naranjaLight mb-1" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+            <!-- Isotipo oficial en el logotipo del footer -->
+            <svg class="w-9 h-6 text-brand-naranjaLight mb-1" viewBox="0 0 36 24" fill="none">
+              <path d="M4 19C6.8 10.5 11.8 6.5 18 6.5C24.2 6.5 29.2 10.5 32 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="18" cy="17.5" r="4.2" fill="currentColor"/>
             </svg>
             <span class="font-script text-4xl text-white block">Juanita Peláez</span>
             <span class="font-geometric text-xs tracking-[0.35em] uppercase text-brand-naranjaLight font-semibold">Visión · Óptica Familiar</span>
@@ -1175,7 +1211,7 @@
   </footer>
 
   <!-- =====================================================================
-       MODAL DE ESPECIFICACIONES TÉCNICAS / CRÉDITOS
+       MODAL DE ESPECIFICACIONES TÉCNICAS DE PLACEHOLDERS / CRÉDITOS
   ====================================================================== -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-brand-vinotinto/15 space-y-5 relative animate-fade-in">
@@ -1192,7 +1228,9 @@
         Título del Modal
       </h3>
 
-      <div id="modal-body" class="text-sm text-brand-texto/85 space-y-3 leading-relaxed"></div>
+      <div id="modal-body" class="text-sm text-brand-texto/85 space-y-3 leading-relaxed">
+        <!-- Contenido dinámico -->
+      </div>
 
       <div class="pt-2 flex justify-end">
         <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-brand-vinotinto text-white text-xs font-bold hover:bg-brand-vinotintoDark transition-colors">
@@ -1206,39 +1244,6 @@
        LÓGICA INTERACTIVA EN JAVASCRIPT
   ====================================================================== -->
   <script>
-    /* =====================================================================
-       CONFIGURACIÓN CENTRAL DE RUTAS DE IMÁGENES
-       Modifica aquí las rutas de tus archivos locales o URLs externas
-    ===================================================================== */
-    const RUTAS_IMAGENES = {
-      logoOficial:         'Logo.png', // 1. Hero (Derecha)
-      sedeLasFerias:       'Local01.jpeg',            // 2. Historia / Sede
-      daniPrincipal:       'Dani01.jpeg',          // 3. Universo Dani 3D
-      galeriaPlanoGeneral: 'Dani02.jpeg',         // 4. Galería - Plano 1
-      galeriaPlanoMedio:   'Dani03.jpeg',           // 5. Galería - Plano 2
-      galeriaPlanoDetalle: 'Dani04.jpeg'          // 6. Galería - Plano 3
-    };
-
-    // Aplicar rutas automáticamente al cargar la página
-    function cargarRutasConfiguradas() {
-      const mapaElementos = [
-        { imgId: 'preview-logo',      ruta: RUTAS_IMAGENES.logoOficial },
-        { imgId: 'preview-sede',      ruta: RUTAS_IMAGENES.sedeLasFerias },
-        { imgId: 'preview-dani-hero', ruta: RUTAS_IMAGENES.daniPrincipal },
-        { imgId: 'preview-art-1',     ruta: RUTAS_IMAGENES.galeriaPlanoGeneral },
-        { imgId: 'preview-art-2',     ruta: RUTAS_IMAGENES.galeriaPlanoMedio },
-        { imgId: 'preview-art-3',     ruta: RUTAS_IMAGENES.galeriaPlanoDetalle }
-      ];
-
-      mapaElementos.forEach(item => {
-        const img = document.getElementById(item.imgId);
-        if (img && item.ruta) {
-          img.src = item.ruta;
-        }
-      });
-    }
-    cargarRutasConfiguradas();
-
     // Inicializar iconos Lucide
     lucide.createIcons();
 
@@ -1265,7 +1270,7 @@
       }, 3200);
     }
 
-    // 3. CARGA Y PREVISUALIZACIÓN LOCAL AL HACER CLIC SOBRE LA IMAGEN
+    // 3. CARGA Y PREVISUALIZACIÓN LOCAL EN ESPACIOS RESERVADOS (PLACEHOLDERS)
     function triggerFileUpload(inputId) {
       document.getElementById(inputId).click();
     }
@@ -1308,6 +1313,7 @@
     };
 
     function selectNamePart(part) {
+      // Actualizar estilos de botones
       ['juanita', 'pelaez', 'vision'].forEach(key => {
         const btn = document.getElementById(`btn-name-${key}`);
         if (key === part) {
@@ -1411,21 +1417,22 @@
     const storyActs = [
       {
         badge: 'ACTO 1 DE 5 · 00:00 - 00:05s',
-        camera: 'Plano General · Estrella del Logotipo',
-        title: 'El Despertar: La estrella del logotipo cobra vida',
-        desc: 'En un entorno oscuro (#0d1015), la estrella luminosa situada en la parte superior de la marca Juanita Peláez Visión destella con fuerza (#d4af37) y se transforma en Dani, encendiendo la chispa de claridad visual.',
-        quote: '«De la estrella que guía nuestra mirada... nace una nueva luz para iluminar la tuya.»',
+        camera: 'Plano General · Isotipo Oficial',
+        title: 'El Despertar: El arco y el punto cobran vida',
+        desc: 'En un entorno oscuro (#0d1015), el arco superior y el punto central del logotipo de Juanita Peláez Visión se iluminan (#d4af37) y se transforman en Dani, encendiendo la chispa de claridad visual.',
+        quote: '«Del símbolo que corona nuestra mirada... nace una nueva luz para iluminar la tuya.»',
         svg: `
           <svg viewBox="0 0 220 160" class="w-52 h-40">
             <defs>
-              <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#e7c870" stop-opacity="0.9"/>
-                <stop offset="55%" stop-color="#d4af37" stop-opacity="0.25"/>
+              <radialGradient id="glow1" cx="50%" cy="55%" r="50%">
+                <stop offset="0%" stop-color="#e7c870" stop-opacity="0.85"/>
+                <stop offset="55%" stop-color="#d4af37" stop-opacity="0.22"/>
                 <stop offset="100%" stop-color="#0d1015" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <circle cx="110" cy="80" r="68" fill="url(#glow1)"/>
-            <path d="M110 24 L119 66 L162 75 L119 84 L110 126 L101 84 L58 75 L101 66 Z" fill="#e7c870" stroke="#f5f1e6" stroke-width="2"/>
+            <circle cx="110" cy="88" r="68" fill="url(#glow1)"/>
+            <path d="M55 96 C66 56, 86 42, 110 42 C134 42, 154 56, 165 96" fill="none" stroke="#e7c870" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="110" cy="92" r="22" fill="#f5f1e6" stroke="#d4af37" stroke-width="4"/>
           </svg>
         `
       },
@@ -1433,16 +1440,17 @@
         badge: 'ACTO 2 DE 5 · 00:05 - 00:11s',
         camera: 'Plano Seguimiento · Óptica Acogedora',
         title: 'La Exploración: Curiosidad entre monturas y lentes',
-        desc: 'Dani recorre con agilidad el espacio óptico, iluminando monturas elegantes y cristales. Cada superficie reflejada toma tonos cálidos marfil y dorado, invitando a descubrir el estilo ideal.',
+        desc: 'Dani recorre con agilidad el espacio óptico, iluminando monturas elegantes y cristales con su aureola dorada, invitando a descubrir el estilo ideal.',
         quote: '«Explora cada detalle, descubre la montura que refleja quién eres.»',
         svg: `
           <svg viewBox="0 0 220 160" class="w-52 h-40">
-            <rect x="35" y="58" width="58" height="44" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
-            <rect x="127" y="58" width="58" height="44" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
-            <path d="M93 75 Q110 67 127 75" fill="none" stroke="#e7c870" stroke-width="4"/>
-            <path d="M110 22 L113 32 L123 35 L113 38 L110 48 L107 38 L97 35 L107 32 Z" fill="#e7c870"/>
-            <path d="M50 93 L75 67" stroke="#f5f1e6" stroke-width="2" opacity="0.6"/>
-            <path d="M142 93 L167 67" stroke="#f5f1e6" stroke-width="2" opacity="0.6"/>
+            <rect x="35" y="64" width="58" height="44" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
+            <rect x="127" y="64" width="58" height="44" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
+            <path d="M93 81 Q110 73 127 81" fill="none" stroke="#e7c870" stroke-width="4"/>
+            <path d="M84 44 C90 28, 99 22, 110 22 C121 22, 130 28, 136 44" fill="none" stroke="#e7c870" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="110" cy="42" r="7" fill="#f5f1e6" stroke="#d4af37" stroke-width="2"/>
+            <path d="M50 99 L75 73" stroke="#f5f1e6" stroke-width="2" opacity="0.6"/>
+            <path d="M142 99 L167 73" stroke="#f5f1e6" stroke-width="2" opacity="0.6"/>
           </svg>
         `
       },
@@ -1473,26 +1481,28 @@
         quote: '«Desde los más pequeños hasta los abuelos, cuidamos la mirada de toda tu familia.»',
         svg: `
           <svg viewBox="0 0 220 160" class="w-52 h-40">
-            <circle cx="70" cy="92" r="18" fill="none" stroke="#dd7a22" stroke-width="3"/>
-            <circle cx="110" cy="80" r="22" fill="none" stroke="#e7c870" stroke-width="3.5"/>
-            <circle cx="150" cy="96" r="15" fill="none" stroke="#d4af37" stroke-width="3"/>
-            <path d="M110 18 L114 30 L126 34 L114 38 L110 50 L106 38 L94 34 L106 30 Z" fill="#e7c870"/>
-            <path d="M55 128 Q110 108 165 128" fill="none" stroke="#f5f1e6" stroke-width="2" opacity="0.5"/>
+            <circle cx="70" cy="96" r="18" fill="none" stroke="#dd7a22" stroke-width="3"/>
+            <circle cx="110" cy="84" r="22" fill="none" stroke="#e7c870" stroke-width="3.5"/>
+            <circle cx="150" cy="100" r="15" fill="none" stroke="#d4af37" stroke-width="3"/>
+            <path d="M84 44 C90 28, 99 22, 110 22 C121 22, 130 28, 136 44" fill="none" stroke="#e7c870" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="110" cy="42" r="7" fill="#f5f1e6"/>
+            <path d="M55 130 Q110 110 165 130" fill="none" stroke="#f5f1e6" stroke-width="2" opacity="0.5"/>
           </svg>
         `
       },
       {
         badge: 'ACTO 5 DE 5 · 00:24 - 00:30s',
-        camera: 'Cierre Institucional · Estrella de Marca',
+        camera: 'Cierre Institucional · Isotipo de Marca',
         title: 'Identidad de Marca: Dani regresa a coronar el logotipo',
-        desc: 'Dani realiza un giro luminoso que traza en el aire la firma caligráfica «Juanita Peláez» junto a «Visión» en palo seco, posándose en la cima como la estrella de la marca: «Dani: Enciende tu mirada».',
+        desc: 'Dani realiza un giro luminoso que traza en el aire la firma caligráfica «Juanita Peláez» junto a «Visión» en palo seco, posándose en la cima como el arco y punto de la marca: «Dani: Enciende tu mirada».',
         quote: '«Juanita Peláez Visión · Dani enciende tu mirada.»',
         svg: `
           <svg viewBox="0 0 220 160" class="w-52 h-40">
-            <rect x="25" y="32" width="170" height="96" rx="20" fill="#151922" stroke="#d4af37" stroke-width="2"/>
-            <path d="M110 43 L113 54 L124 57 L113 60 L110 71 L107 60 L96 57 L107 54 Z" fill="#e7c870"/>
-            <text x="110" y="92" text-anchor="middle" fill="#f5f1e6" font-family="Georgia, serif" font-style="italic" font-size="18">Juanita Peláez</text>
-            <text x="110" y="110" text-anchor="middle" fill="#d4af37" font-family="sans-serif" letter-spacing="4" font-size="9" font-weight="bold">VISIÓN</text>
+            <rect x="25" y="30" width="170" height="100" rx="20" fill="#151922" stroke="#d4af37" stroke-width="2"/>
+            <path d="M84 64 C90 48, 99 42, 110 42 C121 42, 130 48, 136 64" fill="none" stroke="#e7c870" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="110" cy="61" r="6" fill="#f5f1e6"/>
+            <text x="110" y="94" text-anchor="middle" fill="#f5f1e6" font-family="Georgia, serif" font-style="italic" font-size="18">Juanita Peláez</text>
+            <text x="110" y="112" text-anchor="middle" fill="#d4af37" font-family="sans-serif" letter-spacing="4" font-size="9" font-weight="bold">VISIÓN</text>
           </svg>
         `
       }
@@ -1506,9 +1516,11 @@
       currentAct = index;
       const act = storyActs[index];
 
+      // Actualizar barra de progreso
       const progressPct = ((index + 1) / storyActs.length) * 100;
       document.getElementById('story-progress-bar').style.width = `${progressPct}%`;
 
+      // Actualizar botones de actos
       for (let i = 0; i < storyActs.length; i++) {
         const btn = document.getElementById(`act-btn-${i}`);
         if (!btn) continue;
@@ -1523,6 +1535,7 @@
         }
       }
 
+      // Actualizar contenido del escenario
       document.getElementById('story-act-badge').textContent = act.badge;
       document.getElementById('story-camera-badge').textContent = act.camera;
       document.getElementById('story-act-title').textContent = act.title;
@@ -1553,8 +1566,10 @@
       }
     }
 
+    // Inicializar Acto 1
     setStoryAct(0);
 
+    // Soporte táctil (Swipe) en el escenario del Storyboard para móviles y tablets
     const storyStageCard = document.getElementById('story-stage-card');
     let touchStartX = 0;
     let touchEndX = 0;
@@ -1623,32 +1638,31 @@
       },
       'cierre': {
         tag: 'Completitud Perceptiva',
-        title: 'Ley de Cierre: La estrella superior y los trazos de la mirada',
-        desc: 'Nuestra mente completa figuras abiertas o trazos discontinuos para percibir formas familiares. La estrella luminosa superior del logotipo junto a los trazos caligráficos abiertos de «Juanita Peláez» evocan de forma sutil un destello sobre unas gafas, dando origen visual a Dani.',
+        title: 'Ley de Cierre: El arco superior y el punto central de la mirada',
+        desc: 'Nuestra mente completa figuras abiertas o trazos discontinuos para percibir formas familiares. El arco superior junto al punto central del logotipo evocan de inmediato un ojo protector y dan origen directo a la cabeza y aureola de Dani.',
         impact: 'Genera recordación visual inmediata y conecta el isotipo estático con el personaje 3D sin recargar el diseño.',
         svg: `
           <svg viewBox="0 0 260 180" class="w-full max-w-xs">
             <rect width="260" height="180" rx="16" fill="#0d1015"/>
-            <path d="M130 22 L134 36 L148 40 L134 44 L130 58 L126 44 L112 40 L126 36 Z" fill="#e7c870"/>
-            <path d="M55 92 A30 30 0 1 1 110 110" fill="none" stroke="#e7c870" stroke-width="4" stroke-linecap="round"/>
-            <path d="M150 110 A30 30 0 1 1 205 92" fill="none" stroke="#e7c870" stroke-width="4" stroke-linecap="round"/>
-            <path d="M114 98 Q130 90 146 98" fill="none" stroke="#dd7a22" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="130" y="160" text-anchor="middle" fill="#e7c870" font-size="9" letter-spacing="1.5">ESTRELLA GUÍA + TRAZOS ABIERTOS DE LENTES</text>
+            <path d="M62 110 C80 56, 105 38, 130 38 C155 38, 180 56, 198 110" fill="none" stroke="#e7c870" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="130" cy="102" r="24" fill="#f5f1e6" stroke="#d4af37" stroke-width="3"/>
+            <text x="130" y="158" text-anchor="middle" fill="#e7c870" font-size="9" letter-spacing="1.5">ARCO + PUNTO CENTRAL = OJO Y SILUETA DE DANI</text>
           </svg>
         `
       },
       'continuidad': {
         tag: 'Recorrido Visual Fluido',
-        title: 'Ley de Continuidad: De la estrella superior hacia la marca',
-        desc: 'Los elementos dispuestos en una línea o curva suave son percibidos como una unidad conectada. El destello de la estrella superior (Dani) y la inclinación ascendente de la firma caligráfica conducen naturalmente la mirada hacia la palabra «Visión».',
+        title: 'Ley de Continuidad: Del arco superior hacia la marca',
+        desc: 'Los elementos dispuestos en una curva suave son percibidos como una unidad conectada. La curvatura envolvente del arco superior abraza la firma caligráfica «Juanita Peláez» y conduce la lectura hacia «Visión».',
         impact: 'Establece una jerarquía de lectura intuitiva en redes sociales, pendones de la sede en Las Ferias y este micrositio.',
         svg: `
           <svg viewBox="0 0 260 180" class="w-full max-w-xs">
             <rect width="260" height="180" rx="16" fill="#0d1015"/>
             <path d="M44 122 C 90 115, 130 62, 212 52" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="6 4"/>
-            <path d="M44 106 L47 118 L59 121 L47 124 L44 136 L41 124 L29 121 L41 118 Z" fill="#e7c870"/>
+            <path d="M30 126 C35 112, 42 108, 50 108 C58 108, 65 112, 70 126" fill="none" stroke="#e7c870" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="50" cy="123" r="5.5" fill="#f5f1e6"/>
             <polygon points="215,52 203,47 206,59" fill="#e7c870"/>
-            <text x="130" y="158" text-anchor="middle" fill="#f5f1e6" opacity="0.8" font-size="9" letter-spacing="1.5">FLUJO VISUAL: ESTRELLA (DANI) → MARCA</text>
+            <text x="130" y="158" text-anchor="middle" fill="#f5f1e6" opacity="0.8" font-size="9" letter-spacing="1.5">FLUJO VISUAL: ISOTIPO (DANI) → MARCA</text>
           </svg>
         `
       },
@@ -1693,9 +1707,10 @@
       document.getElementById('gestalt-diagram-box').innerHTML = g.svg;
     }
 
+    // Inicializar Figura-Fondo por defecto
     selectGestalt('figura-fondo');
 
-    // 11. MODALES DE ESPECIFICACIONES DE IMÁGENES Y CRÉDITOS ACADÉMICOS
+    // 11. MODALES DE ESPECIFICACIONES DE PLACEHOLDERS Y CRÉDITOS ACADÉMICOS
     const modalEl = document.getElementById('info-modal');
 
     function openSlotSpecsModal(slotNum) {
@@ -1704,17 +1719,17 @@
           badge: 'Identidad Corporativa · Logotipo',
           title: 'Logotipo Oficial de Juanita Peláez Visión',
           html: `
-            <p><strong>Ruta configurada:</strong> <code>${RUTAS_IMAGENES.logoOficial}</code></p>
-            <p><strong>Archivo recomendado:</strong> PNG con fondo transparente o SVG (1200 × 600 px).</p>
-            <p><strong>Elementos clave:</strong> Estrella luminosa en la parte superior (de donde nace Dani), firma caligráfica «Juanita Peláez» en vinotinto (#7c2033) y «Visión» en palo seco geométrico.</p>
+            <p><strong>Archivo actual:</strong> <code class="text-brand-vinotinto">Logo.png</code> (PNG con fondo transparente o SVG vectorial).</p>
+            <p><strong>Dimensiones ideales:</strong> 1200 × 600 px (relación 2:1 horizontal).</p>
+            <p><strong>Elementos clave:</strong> Arco superior con punto central (de donde nace la silueta de Dani), firma caligráfica «Juanita Peláez» en vinotinto (#7c2033) y «Visión» en palo seco geométrico.</p>
           `
         },
         2: {
           badge: 'Punto de Venta · Las Ferias',
           title: 'Fotografía Sede Barrio Las Ferias (Ibagué)',
           html: `
-            <p><strong>Ruta configurada:</strong> <code>${RUTAS_IMAGENES.sedeLasFerias}</code></p>
-            <p><strong>Archivo recomendado:</strong> JPG o WebP en alta definición (1200 × 900 px).</p>
+            <p><strong>Archivo actual:</strong> <code class="text-brand-vinotinto">Local01.jpeg</code> (JPG o WebP optimizado en alta definición).</p>
+            <p><strong>Dimensiones ideales:</strong> 1200 × 900 px (formato 4:3 horizontal).</p>
             <p><strong>Sugerencia de encuadre:</strong> Fotografía luminosa de la sede abierta en 2025 en el Barrio Las Ferias, exhibidor de monturas o atención personalizada al cliente.</p>
           `
         },
@@ -1722,19 +1737,18 @@
           badge: 'Lanzamiento 3D · Mascota Oficial',
           title: 'Render Principal 3D de «Dani: Enciende tu mirada»',
           html: `
-            <p><strong>Ruta configurada:</strong> <code>${RUTAS_IMAGENES.daniPrincipal}</code></p>
-            <p><strong>Archivo recomendado:</strong> PNG o WebP (1920 × 1080 px).</p>
-            <p><strong>Concepto:</strong> Personaje 3D nacido de la estrella superior del logotipo, iluminado con tonos dorados (#d4af37 / #e7c870) y marfil (#f5f1e6) sobre escenario oscuro (#0d1015).</p>
+            <p><strong>Archivo actual:</strong> <code class="text-brand-vinotinto">Dani01.jpeg</code> (1920 × 1080 px).</p>
+            <p><strong>Concepto:</strong> Personaje 3D nacido del arco y punto central del logotipo, iluminado con tonos dorados (#d4af37 / #e7c870) y marfil (#f5f1e6) sobre escenario oscuro (#0d1015).</p>
           `
         },
         4: {
           badge: 'Dirección de Arte · Renders 3D',
-          title: 'Rutas y Guía de Planos Cinematográficos de Dani 3D',
+          title: 'Guía de Planos Cinematográficos de Dani 3D',
           html: `
             <ul class="list-disc pl-5 space-y-2">
-              <li><strong>Plano General (1080 × 1350 px):</strong> <code>${RUTAS_IMAGENES.galeriaPlanoGeneral}</code></li>
-              <li><strong>Plano Medio (1080 × 1350 px):</strong> <code>${RUTAS_IMAGENES.galeriaPlanoMedio}</code></li>
-              <li><strong>Plano Detalle (1080 × 1350 px):</strong> <code>${RUTAS_IMAGENES.galeriaPlanoDetalle}</code></li>
+              <li><strong>Plano General (<code>Dani02.jpeg</code>):</strong> Cuerpo completo de Dani iluminando su entorno oscuro.</li>
+              <li><strong>Plano Medio (<code>Dani03.jpeg</code>):</strong> Dani interactuando con monturas o lentes formulados.</li>
+              <li><strong>Plano Detalle (<code>Dani04.jpeg</code>):</strong> Primer plano de la mirada expresiva, materiales dorados y reflejos de luz.</li>
             </ul>
           `
         }
@@ -1753,7 +1767,7 @@
       document.getElementById('modal-title').textContent = 'Estrategia de Marca y Contenidos Digitales';
       document.getElementById('modal-body').innerHTML = `
         <p><strong>Marca analizada:</strong> Juanita Peláez Visión (Óptica familiar en el Barrio Las Ferias, Ibagué, Tolima).</p>
-        <p><strong>Lanzamiento creativo:</strong> Mascota 3D «Dani: Enciende tu mirada», nacida de la estrella superior del logotipo.</p>
+        <p><strong>Lanzamiento creativo:</strong> Mascota 3D «Dani: Enciende tu mirada», nacida del arco y punto central del logotipo.</p>
         <p><strong>Autor del proyecto:</strong> Yulian Santiago Torres Hoya.</p>
         <p><strong>Institución:</strong> Universidad del Tolima · Ibagué, Colombia.</p>
       `;
@@ -1766,11 +1780,12 @@
       modalEl.classList.remove('flex');
     }
 
+    // Cerrar modal al hacer clic fuera
     modalEl.addEventListener('click', (e) => {
       if (e.target === modalEl) closeModal();
     });
 
-    // 12. INTERSECTION OBSERVER PARA ANIMACIONES AL HACER SCROLL
+    // 12. INTERSECTION OBSERVER PARA ANIMACIONES SUAVES AL HACER SCROLL
     const revealElements = document.querySelectorAll('.reveal');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
