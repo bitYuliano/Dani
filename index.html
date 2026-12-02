@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juanita Peláez Visión | Lanzamiento Dani 3D</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Tipografías Corporativas (Script + Geométrica Sans Serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Configuración personalizada de Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              vinotinto: '#7c2033',
+              vinotintoDark: '#5a1523',
+              naranja: '#dd7a22',
+              naranjaLight: '#f2994a',
+              beige: '#f4ede4',
+              beigeDark: '#eadbca',
+              texto: '#2b2422',
+            },
+            dani: {
+              negro: '#0d1015',
+              superficie: '#151922',
+              dorado: '#d4af37',
+              brillo: '#e7c870',
+              marfil: '#f5f1e6',
+            }
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', '"Alex Brush"', 'cursive'],
+            geometric: ['"Montserrat"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-glow': 'pulseGlow 3.5s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.06)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y utilidades de diseño editorial y Genially-like */
+    body {
+      background-color: #f4ede4;
+      color: #2b2422;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animaciones de aparición por Scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Marco punteado interactivo sutil para carga de imágenes */
+    .placeholder-slot {
+      background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%237c203333' stroke-width='1.5' stroke-dasharray='6%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+      transition: all 0.3s ease;
+    }
+    .placeholder-slot:hover {
+      background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%23dd7a2288' stroke-width='1.5' stroke-dasharray='6%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+      transform: translateY(-2px);
+    }
+
+    .placeholder-slot-dark {
+      background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%23d4af3733' stroke-width='1.5' stroke-dasharray='6%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+      transition: all 0.3s ease;
+    }
+    .placeholder-slot-dark:hover {
+      background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none' rx='20' ry='20' stroke='%23e7c87088' stroke-width='1.5' stroke-dasharray='6%2c 6' stroke-dashoffset='0' stroke-linecap='round'/%3e%3c/svg%3e");
+      transform: translateY(-2px);
+    }
+
+    /* Resplandor dorado para sección Universo Dani */
+    .gold-radial-glow {
+      background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.22) 0%, rgba(231, 200, 112, 0.06) 40%, rgba(13, 16, 21, 0) 72%);
+    }
+
+    /* Barra de desplazamiento estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f4ede4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7c2033;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-naranja selection:text-white">
+
+  <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-dani-negro text-dani-marfil border border-dani-dorado/40 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+      <div class="w-8 h-8 rounded-full bg-dani-dorado/20 flex items-center justify-center text-dani-brillo">
+        <i data-lucide="sparkles" class="w-4 h-4"></i>
+      </div>
+      <div>
+        <p id="toast-title" class="text-sm font-semibold text-white">Notificación</p>
+        <p id="toast-msg" class="text-xs text-dani-marfil/80">Acción completada correctamente.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN FIJA SUPERIOR (GLASSMORPHISM) -->
+  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 backdrop-blur-md bg-brand-beige/90 border-b border-brand-vinotinto/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Mini Logo / Marca en Navbar con Estrella Superior -->
+        <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-vinotinto flex items-center justify-center text-brand-naranjaLight shadow-sm group-hover:bg-brand-naranja group-hover:text-white transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1.5L14.6 8.8L22 11.5L14.6 14.2L12 21.5L9.4 14.2L2 11.5L9.4 8.8L12 1.5Z"/>
+            </svg>
+          </div>
+          <div class="leading-none">
+            <span class="font-script text-2xl text-brand-vinotinto block -mb-1">Juanita Peláez</span>
+            <span class="font-geometric text-[10px] tracking-[0.28em] uppercase font-semibold text-brand-naranja">Visión</span>
+          </div>
+        </a>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-2">
+          <a href="#inicio" class="nav-link px-3.5 py-2 rounded-full text-xs font-medium text-brand-texto/80 hover:text-brand-vinotinto hover:bg-brand-vinotinto/5 transition-all">Inicio</a>
+          <a href="#historia" class="nav-link px-3.5 py-2 rounded-full text-xs font-medium text-brand-texto/80 hover:text-brand-vinotinto hover:bg-brand-vinotinto/5 transition-all">Historia y Marca</a>
+          <a href="#identidad" class="nav-link px-3.5 py-2 rounded-full text-xs font-medium text-brand-texto/80 hover:text-brand-vinotinto hover:bg-brand-vinotinto/5 transition-all">Identidad Visual</a>
+          <a href="#universo-dani" class="nav-link px-3.5 py-2 rounded-full text-xs font-semibold text-dani-negro bg-dani-dorado/30 hover:bg-dani-dorado/50 border border-dani-dorado/40 transition-all flex items-center gap-1.5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-vinotinto"></i>
+            Universo Dani 3D
+          </a>
+          <a href="#estrategia" class="nav-link px-3.5 py-2 rounded-full text-xs font-medium text-brand-texto/80 hover:text-brand-vinotinto hover:bg-brand-vinotinto/5 transition-all">Estrategia</a>
+          <a href="#galeria" class="nav-link px-3.5 py-2 rounded-full text-xs font-medium text-brand-texto/80 hover:text-brand-vinotinto hover:bg-brand-vinotinto/5 transition-all">Galería de Arte</a>
+        </nav>
+
+        <!-- Botón de Modo Presentación / Créditos -->
+        <div class="flex items-center gap-2">
+          <button onclick="openCreditsModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-medium bg-brand-vinotinto text-brand-beige hover:bg-brand-vinotintoDark transition-all shadow-sm">
+            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-brand-naranjaLight"></i>
+            <span>Ficha Académica</span>
+          </button>
+
+          <!-- Botón Menú Móvil -->
+          <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-brand-vinotinto hover:bg-brand-vinotinto/10 active:scale-95 transition-all" aria-label="Abrir menú">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-brand-beige/95 backdrop-blur-lg border-b border-brand-vinotinto/15 px-4 pt-2 pb-5 space-y-1.5 shadow-xl">
+      <a href="#inicio" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Inicio</a>
+      <a href="#historia" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Historia y Marca</a>
+      <a href="#identidad" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Identidad Visual</a>
+      <a href="#universo-dani" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-brand-vinotinto bg-dani-dorado/25">✨ Universo Dani 3D</a>
+      <a href="#estrategia" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Estrategia (Tendencias y Gestalt)</a>
+      <a href="#galeria" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-medium text-brand-texto hover:bg-brand-vinotinto/10">Galería de Arte</a>
+      <button onclick="closeMobileMenu(); openCreditsModal();" class="w-full mt-2 px-4 py-3 rounded-xl text-sm font-medium bg-brand-vinotinto text-white text-center">
+        Ver Créditos · Universidad del Tolima
+      </button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       SECCIÓN 1: HERO / INICIO
+  ====================================================================== -->
+  <section id="inicio" class="relative pt-24 pb-16 sm:pt-32 sm:pb-24 lg:pt-36 lg:pb-28 overflow-hidden">
+    <!-- Elementos decorativos de fondo -->
+    <div class="absolute top-20 right-[-8%] w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-brand-naranja/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 left-[-5%] w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-brand-vinotinto/10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
+        
+        <!-- Columna Izquierda: Identidad y Propuesta -->
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 reveal">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-vinotinto/10 border border-brand-vinotinto/15 text-brand-vinotinto text-[11px] sm:text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-brand-naranja animate-pulse shrink-0"></span>
+            <span>Estrategia de Marca y Contenidos Digitales · 2026</span>
+          </div>
+
+          <div class="space-y-1.5 sm:space-y-2 pt-1">
+            <!-- Estrella superior del logotipo (origen de Dani) -->
+            <div class="inline-flex items-center gap-2 pl-1 sm:pl-2">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 text-brand-naranja animate-pulse shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+              </svg>
+              <span class="text-[11px] font-medium text-brand-naranja/90 tracking-wide">Estrella guía · Origen luminoso de Dani</span>
+            </div>
+            <h1 class="font-script text-5xl sm:text-7xl lg:text-8xl text-brand-vinotinto leading-none">
+              Juanita Peláez
+            </h1>
+            <p class="font-geometric text-xl sm:text-3xl lg:text-4xl font-light tracking-[0.25em] sm:tracking-[0.35em] uppercase text-brand-naranja pl-1">
+              Visión
+            </p>
+          </div>
+
+          <p class="text-sm sm:text-lg text-brand-texto/85 max-w-2xl leading-relaxed">
+            Salud visual con calidez familiar desde el <strong class="text-brand-vinotinto font-semibold">Barrio Las Ferias en Ibagué</strong>. De la estrella que corona nuestra identidad nace nuestra mascota 3D: <span class="inline-block px-2.5 py-0.5 rounded-lg bg-dani-negro text-dani-brillo font-medium text-xs sm:text-sm mt-1 sm:mt-0">«Dani: Enciende tu mirada»</span>.
+          </p>
+
+          <!-- Botones de Acción Responsivos -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
+            <a href="#universo-dani" class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 sm:py-4 rounded-2xl bg-brand-vinotinto text-brand-beige font-semibold text-sm hover:bg-brand-vinotintoDark active:scale-[0.98] transition-all shadow-lg shadow-brand-vinotinto/25">
+              <i data-lucide="sparkles" class="w-4 h-4 text-dani-brillo"></i>
+              <span>Conocer a Dani 3D</span>
+            </a>
+            <a href="#historia" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 rounded-2xl bg-white/80 text-brand-vinotinto border border-brand-vinotinto/20 font-semibold text-sm hover:bg-white active:scale-[0.98] transition-all">
+              <span>Explorar Estrategia</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+
+          <!-- Tarjeta de Autoría Académica -->
+          <div class="pt-4">
+            <div class="inline-flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-brand-beigeDark/70 border border-brand-vinotinto/10">
+              <div class="w-10 h-10 rounded-xl bg-brand-naranja/15 flex items-center justify-center text-brand-naranja">
+                <i data-lucide="award" class="w-5 h-5"></i>
+              </div>
+              <div class="text-xs">
+                <p class="font-semibold text-brand-texto">Proyecto presentado por Yulian Santiago Torres Hoya</p>
+                <p class="text-brand-texto/70">Universidad del Tolima · Estrategia de Marca y Contenidos Digitales</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Contenedor Sutil para Logotipo Oficial -->
+        <div class="lg:col-span-5 reveal">
+          <div class="bg-white/75 backdrop-blur-sm p-5 sm:p-6 rounded-3xl shadow-xl border border-brand-vinotinto/10">
+            <!-- Contenedor Interactivo Discreto para Subir / Previsualizar Logo -->
+            <div id="slot-logo-container" onclick="triggerFileUpload('input-logo')" class="placeholder-slot cursor-pointer rounded-2xl bg-brand-beige/45 p-6 min-h-[290px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
+              <img id="preview-logo" src="" alt="Logotipo Juanita Peláez Visión" class="hidden w-full h-full max-h-64 object-contain z-10 transition-transform duration-300 group-hover:scale-[1.02]" />
+              
+              <div id="placeholder-logo-info" class="space-y-2.5 z-10">
+                <div class="w-10 h-10 mx-auto rounded-xl bg-brand-vinotinto/10 text-brand-vinotinto flex items-center justify-center group-hover:bg-brand-naranja group-hover:text-white transition-colors">
+                  <i data-lucide="upload" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-medium text-brand-vinotinto text-sm">Subir logotipo oficial</h3>
+                  <p class="text-[11px] text-brand-texto/60 mt-0.5">
+                    PNG transparente · 1200 × 600 px
+                  </p>
+                </div>
+              </div>
+              <input type="file" id="input-logo" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-logo', 'placeholder-logo-info', 'Logotipo oficial cargado')">
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-[11px] text-brand-texto/55 px-1">
+              <span>Haz clic en el recuadro para previsualizar</span>
+              <button onclick="openSlotSpecsModal(1)" class="text-brand-vinotinto/80 font-medium hover:text-brand-naranja transition-colors flex items-center gap-1">
+                <span>Ficha técnica</span>
+                <i data-lucide="info" class="w-3 h-3"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 2: HISTORIA, ADN DEL NOMBRE Y BUYER PERSONAS
+  ====================================================================== -->
+  <section id="historia" class="py-20 lg:py-28 bg-brand-beigeDark/45 border-y border-brand-vinotinto/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+      
+      <!-- Encabezado de Sección -->
+      <div class="max-w-3xl mx-auto text-center space-y-3 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-naranja">Origen y Propósito</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brand-vinotinto tracking-tight">
+          Una óptica familiar nacida en el corazón de Ibagué
+        </h2>
+        <p class="text-brand-texto/80 text-sm sm:text-base leading-relaxed">
+          Germinada como idea en 2023, impulsada desde un minilocal y redes sociales en 2024, y consolidada a inicios de 2025 en nuestra sede del <strong>Barrio Las Ferias</strong>.
+        </p>
+      </div>
+
+      <!-- BLOQUE 2A: SELECTOR INTERACTIVO DE SIGNIFICADO DEL NOMBRE -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-brand-vinotinto/10 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-brand-beigeDark">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-brand-naranja">Anatomía del Naming</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-brand-vinotinto mt-1">Haz clic en cada parte del nombre para descubrir su esencia</h3>
+          </div>
+          <span class="text-xs bg-brand-beige px-3.5 py-1.5 rounded-full text-brand-texto/75 font-medium self-start md:self-auto">
+            Selector Interactivo
+          </span>
+        </div>
+
+        <!-- Botones Interactivos del Nombre -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
+          <button onclick="selectNamePart('juanita')" id="btn-name-juanita" class="name-tab active p-5 rounded-2xl border-2 border-brand-vinotinto bg-brand-vinotinto text-white text-left transition-all shadow-md">
+            <span class="text-[11px] uppercase tracking-widest opacity-80 block mb-1">01 · Origen Humano</span>
+            <span class="font-script text-4xl block">Juanita</span>
+          </button>
+
+          <button onclick="selectNamePart('pelaez')" id="btn-name-pelaez" class="name-tab p-5 rounded-2xl border-2 border-brand-beigeDark bg-brand-beige/50 text-brand-texto hover:border-brand-vinotinto/40 text-left transition-all">
+            <span class="text-[11px] uppercase tracking-widest text-brand-naranja font-semibold block mb-1">02 · Herencia y Respaldo</span>
+            <span class="font-script text-4xl text-brand-vinotinto block">Peláez</span>
+          </button>
+
+          <button onclick="selectNamePart('vision')" id="btn-name-vision" class="name-tab p-5 rounded-2xl border-2 border-brand-beigeDark bg-brand-beige/50 text-brand-texto hover:border-brand-vinotinto/40 text-left transition-all">
+            <span class="text-[11px] uppercase tracking-widest text-brand-naranja font-semibold block mb-1">03 · Propósito y Futuro</span>
+            <span class="font-geometric text-2xl font-semibold tracking-[0.25em] uppercase text-brand-vinotinto block mt-1.5">Visión</span>
+          </button>
+        </div>
+
+        <!-- Panel Dinámico de Explicación -->
+        <div id="name-detail-panel" class="p-6 sm:p-8 rounded-2xl bg-brand-beige/70 border border-brand-vinotinto/10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-8 space-y-2.5">
+            <div class="inline-flex items-center gap-2 text-brand-vinotinto font-bold text-sm">
+              <i data-lucide="heart" class="w-4 h-4 text-brand-naranja"></i>
+              <span id="name-detail-title">«Juanita»: Raíz materna, empatía y calidez familiar</span>
+            </div>
+            <p id="name-detail-desc" class="text-sm sm:text-base text-brand-texto/85 leading-relaxed">
+              Inspirado en la figura materna, representa la cercanía genuina con cada paciente que cruza la puerta de la óptica. No somos un despacho frío: escuchamos, asesoramos con paciencia y cuidamos la salud visual de cada familia ibaguereña como si fuera la propia.
+            </p>
+          </div>
+          <div class="md:col-span-4 bg-white p-4 rounded-xl border border-brand-vinotinto/10">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-naranja mb-1">Atributo de Marca</p>
+            <p id="name-detail-attr" class="text-sm font-semibold text-brand-vinotinto">Cercanía Humana &amp; Confianza</p>
+            <p id="name-detail-sub" class="text-xs text-brand-texto/70 mt-1">Atención personalizada en el Barrio Las Ferias.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLOQUE 2B: LÍNEA DE TIEMPO REAL + SERVICIOS + FOTOGRAFÍA SEDE -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+        
+        <!-- Cronología Real y Portafolio (7 cols) -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-sm border border-brand-vinotinto/10 space-y-6">
+            <h3 class="text-xl font-bold text-brand-vinotinto flex items-center gap-2.5">
+              <i data-lucide="milestone" class="w-5 h-5 text-brand-naranja"></i>
+              <span>Nuestra Historia: De la Idea a Las Ferias</span>
+            </h3>
+
+            <div class="relative pl-6 border-l-2 border-brand-naranja/40 space-y-6">
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-brand-vinotinto ring-4 ring-brand-beige"></span>
+                <span class="text-xs font-bold text-brand-naranja">2023 · La Semilla y el Concepto</span>
+                <h4 class="font-bold text-brand-texto text-base">Nacimiento como idea emprendedora</h4>
+                <p class="text-sm text-brand-texto/75 mt-1">Nace como una idea enfocada en democratizar y humanizar la salud visual en Ibagué, combinando cercanía, asesoría honesta y calidez familiar.</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-brand-naranja ring-4 ring-brand-beige"></span>
+                <span class="text-xs font-bold text-brand-naranja">2024 · El Minilocal y Primeros Pasos</span>
+                <h4 class="font-bold text-brand-texto text-base">Operación inicial y ventas por Facebook</h4>
+                <p class="text-sm text-brand-texto/75 mt-1">Se materializa el proyecto mediante un minilocal inicial, atendiendo a conocidos y comercializando monturas y asesoría visual a través de Facebook.</p>
+              </div>
+
+              <div class="relative">
+                <span class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full bg-dani-dorado ring-4 ring-brand-beige"></span>
+                <span class="text-xs font-bold text-brand-vinotinto">Inicios de 2025 — Actualidad · Consolidación en Las Ferias</span>
+                <h4 class="font-bold text-brand-texto text-base">Apertura de nuestra sede física en Las Ferias, Ibagué</h4>
+                <p class="text-sm text-brand-texto/75 mt-1">A comienzos de 2025 logramos abrir el local físico en el sector de Las Ferias, consolidando el punto de atención integral que opera hasta hoy junto al lanzamiento de Dani 3D.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid de Servicios y Productos -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <div class="bg-white p-4 rounded-2xl border border-brand-vinotinto/10 flex flex-col gap-2">
+              <i data-lucide="glasses" class="w-5 h-5 text-brand-vinotinto"></i>
+              <span class="text-xs font-bold text-brand-texto">Monturas y Gafas</span>
+              <span class="text-[11px] text-brand-texto/65">Estilos para niños, jóvenes y adultos.</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-brand-vinotinto/10 flex flex-col gap-2">
+              <i data-lucide="eye" class="w-5 h-5 text-brand-naranja"></i>
+              <span class="text-xs font-bold text-brand-texto">Exámenes Visuales</span>
+              <span class="text-[11px] text-brand-texto/65">Optometría clínica y diagnóstico preciso.</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-brand-vinotinto/10 flex flex-col gap-2 col-span-2 sm:col-span-1">
+              <i data-lucide="droplets" class="w-5 h-5 text-brand-vinotinto"></i>
+              <span class="text-xs font-bold text-brand-texto">Lentes y Gotas</span>
+              <span class="text-[11px] text-brand-texto/65">Lentes formulados, contacto y lubricantes.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fotografía Sede Física Barrio Las Ferias (5 cols) -->
+        <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-3xl shadow-md border border-brand-vinotinto/10 space-y-3">
+          <div onclick="triggerFileUpload('input-sede')" class="placeholder-slot cursor-pointer rounded-2xl bg-brand-beige/45 p-6 min-h-[320px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
+            <img id="preview-sede" src="" alt="Sede Barrio Las Ferias Ibagué" class="hidden w-full h-72 object-cover rounded-xl z-10" />
+            
+            <div id="placeholder-sede-info" class="space-y-2.5 z-10">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-brand-naranja/15 text-brand-naranja flex items-center justify-center group-hover:bg-brand-vinotinto group-hover:text-white transition-colors">
+                <i data-lucide="camera" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="font-medium text-brand-vinotinto text-sm">Fotografía sede Las Ferias</h4>
+                <p class="text-[11px] text-brand-texto/60 mt-0.5">
+                  Formato 4:3 · 1200 × 900 px
+                </p>
+              </div>
+            </div>
+            <input type="file" id="input-sede" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-sede', 'placeholder-sede-info', 'Fotografía de sede cargada')">
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-brand-texto/60 px-1">
+            <span>Barrio Las Ferias · Ibagué, Tolima</span>
+            <button onclick="openSlotSpecsModal(2)" class="text-brand-vinotinto/80 font-medium hover:text-brand-naranja transition-colors">Especificaciones</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- BLOQUE 2C: PESTAÑAS INTERACTIVAS DE BUYER PERSONAS -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-brand-vinotinto/10 reveal">
+        <div class="max-w-2xl mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-naranja">Segmentación de Audiencia</span>
+          <h3 class="text-2xl font-bold text-brand-vinotinto mt-1">¿A quiénes acompañamos? (Buyer Personas)</h3>
+          <p class="text-sm text-brand-texto/75 mt-1">Explora cómo nuestra propuesta de valor y la mascota Dani conectan con cada perfil de usuario.</p>
+        </div>
+
+        <!-- Tabs de Perfiles -->
+        <div class="flex flex-wrap gap-2.5 mb-8" role="tablist">
+          <button onclick="selectBuyerPersona('familias')" id="tab-bp-familias" class="bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-vinotinto text-white shadow-sm transition-all">
+            👨‍👩‍👧‍👦 Familias Ibaguereñas
+          </button>
+          <button onclick="selectBuyerPersona('jovenes')" id="tab-bp-jovenes" class="bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-beige text-brand-texto hover:bg-brand-beigeDark transition-all">
+            💻 Jóvenes Digitales
+          </button>
+          <button onclick="selectBuyerPersona('adultos')" id="tab-bp-adultos" class="bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-beige text-brand-texto hover:bg-brand-beigeDark transition-all">
+            👓 Adultos y Profesionales
+          </button>
+          <button onclick="selectBuyerPersona('ninos')" id="tab-bp-ninos" class="bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-beige text-brand-texto hover:bg-brand-beigeDark transition-all">
+            ✨ Niños (Primeras Gafas)
+          </button>
+        </div>
+
+        <!-- Contenido Dinámico del Buyer Persona -->
+        <div id="bp-content" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-brand-beige/55 p-6 sm:p-8 rounded-2xl border border-brand-vinotinto/10">
+          <div class="md:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-naranja/15 text-brand-naranja text-xs font-bold">
+              <span id="bp-badge">Núcleo Central · Barrio Las Ferias</span>
+            </div>
+            <h4 id="bp-title" class="text-xl font-bold text-brand-vinotinto">Padres y madres que buscan confianza y economía</h4>
+            <p id="bp-desc" class="text-sm text-brand-texto/85 leading-relaxed">
+              Valoran la honestidad en el diagnóstico optométrico, precios justos y un lugar cercano en su barrio donde puedan llevar tanto a los abuelos como a los hijos con total tranquilidad.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2" id="bp-tags">
+              <span class="text-xs px-3 py-1 rounded-lg bg-white border border-brand-vinotinto/10 font-medium text-brand-vinotinto">Asesoría honesta</span>
+              <span class="text-xs px-3 py-1 rounded-lg bg-white border border-brand-vinotinto/10 font-medium text-brand-vinotinto">Garantía en fórmulas</span>
+              <span class="text-xs px-3 py-1 rounded-lg bg-white border border-brand-vinotinto/10 font-medium text-brand-vinotinto">Trato cálido</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 bg-dani-negro text-dani-marfil p-5 rounded-2xl border border-dani-dorado/30 space-y-2">
+            <div class="flex items-center gap-2 text-dani-brillo text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Rol de Dani 3D con este perfil</span>
+            </div>
+            <p id="bp-dani-role" class="text-xs sm:text-sm text-dani-marfil/90 leading-relaxed">
+              Dani actúa como un guía amigable que explica de manera sencilla por qué es importante revisar la vista en familia una vez al año, generando recordación positiva en redes sociales.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 3: IDENTIDAD VISUAL (PALETA + VISOR TIPOGRÁFICO EN VIVO)
+  ====================================================================== -->
+  <section id="identidad" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-3 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-naranja">Sistema Visual Corporativo</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-brand-vinotinto tracking-tight">
+          Cromática cálida y contraste tipográfico
+        </h2>
+        <p class="text-brand-texto/80 text-sm sm:text-base">
+          Haz clic sobre cualquier muestra de color para copiar su código HEX y conocer su psicología aplicada, o prueba nuestra combinación tipográfica en tiempo real.
+        </p>
+      </div>
+
+      <!-- INSPECTOR INTERACTIVO DE PALETA DE COLORES -->
+      <div class="space-y-6 reveal">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-brand-vinotinto flex items-center gap-2">
+            <i data-lucide="palette" class="w-5 h-5 text-brand-naranja"></i>
+            <span>Paleta Corporativa Base (Haz clic para copiar HEX)</span>
+          </h3>
+          <span class="text-xs text-brand-texto/65 hidden sm:inline">Identidad Óptica + Universo Dani</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Color 1: Vinotinto -->
+          <button onclick="copyColorHex('#7c2033', 'Vinotinto Institucional')" class="group text-left bg-white rounded-3xl p-4 shadow-sm border border-brand-vinotinto/10 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="h-28 rounded-2xl bg-[#7c2033] mb-4 flex items-end justify-between p-3 text-white">
+              <span class="text-xs font-mono font-bold bg-black/25 px-2.5 py-1 rounded-lg">#7c2033</span>
+              <i data-lucide="copy" class="w-4 h-4 opacity-70 group-hover:opacity-100"></i>
+            </div>
+            <h4 class="font-bold text-brand-vinotinto text-sm">Vinotinto Profundo</h4>
+            <p class="text-xs text-brand-texto/75 mt-1 leading-relaxed">Confianza, seriedad clínica, trayectoria y respaldo familiar.</p>
+          </button>
+
+          <!-- Color 2: Naranja -->
+          <button onclick="copyColorHex('#dd7a22', 'Naranja Calidez')" class="group text-left bg-white rounded-3xl p-4 shadow-sm border border-brand-vinotinto/10 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="h-28 rounded-2xl bg-[#dd7a22] mb-4 flex items-end justify-between p-3 text-white">
+              <span class="text-xs font-mono font-bold bg-black/20 px-2.5 py-1 rounded-lg">#dd7a22</span>
+              <i data-lucide="copy" class="w-4 h-4 opacity-70 group-hover:opacity-100"></i>
+            </div>
+            <h4 class="font-bold text-brand-texto text-sm">Naranja Cercanía</h4>
+            <p class="text-xs text-brand-texto/75 mt-1 leading-relaxed">Energía vital, cercanía humana, optimismo y calidez en el servicio.</p>
+          </button>
+
+          <!-- Color 3: Beige -->
+          <button onclick="copyColorHex('#f4ede4', 'Beige Acogedor')" class="group text-left bg-white rounded-3xl p-4 shadow-sm border border-brand-vinotinto/10 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="h-28 rounded-2xl bg-[#f4ede4] border border-brand-vinotinto/15 mb-4 flex items-end justify-between p-3 text-brand-vinotinto">
+              <span class="text-xs font-mono font-bold bg-brand-vinotinto/10 px-2.5 py-1 rounded-lg">#f4ede4</span>
+              <i data-lucide="copy" class="w-4 h-4 opacity-70 group-hover:opacity-100"></i>
+            </div>
+            <h4 class="font-bold text-brand-texto text-sm">Beige / Arena (#eadbca)</h4>
+            <p class="text-xs text-brand-texto/75 mt-1 leading-relaxed">Calma visual, limpieza orgánica y entorno acogedor sin fatiga ocular.</p>
+          </button>
+
+          <!-- Color 4: Dorado Dani -->
+          <button onclick="copyColorHex('#d4af37', 'Dorado Dani 3D')" class="group text-left bg-dani-negro rounded-3xl p-4 shadow-sm border border-dani-dorado/30 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="h-28 rounded-2xl bg-gradient-to-br from-[#d4af37] to-[#e7c870] mb-4 flex items-end justify-between p-3 text-dani-negro">
+              <span class="text-xs font-mono font-bold bg-white/40 px-2.5 py-1 rounded-lg">#d4af37</span>
+              <i data-lucide="copy" class="w-4 h-4 opacity-75 group-hover:opacity-100"></i>
+            </div>
+            <h4 class="font-bold text-dani-brillo text-sm">Dorado Luminoso (Dani)</h4>
+            <p class="text-xs text-dani-marfil/75 mt-1 leading-relaxed">Claridad visual, destello de luz, guía cálida y valor premium 3D.</p>
+          </button>
+
+          <!-- Color 5: Negro Profundo Dani -->
+          <button onclick="copyColorHex('#0d1015', 'Negro Escenario 3D')" class="group text-left bg-dani-negro rounded-3xl p-4 shadow-sm border border-dani-dorado/30 hover:shadow-xl hover:-translate-y-1 transition-all">
+            <div class="h-28 rounded-2xl bg-[#0d1015] border border-white/15 mb-4 flex items-end justify-between p-3 text-dani-marfil">
+              <span class="text-xs font-mono font-bold bg-white/10 px-2.5 py-1 rounded-lg">#0d1015</span>
+              <i data-lucide="copy" class="w-4 h-4 opacity-75 group-hover:opacity-100"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm">Negro Profundo (Dani)</h4>
+            <p class="text-xs text-dani-marfil/75 mt-1 leading-relaxed">Contraste figura-fondo para resaltar la iluminación dorada de Dani.</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- COMPARADOR / VISOR TIPOGRÁFICO EN VIVO -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-brand-vinotinto/10 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Explicación y Controles -->
+          <div class="lg:col-span-5 space-y-5">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-naranja">Arquitectura Tipográfica</span>
+              <h3 class="text-2xl font-bold text-brand-vinotinto mt-1">Caligrafía Humana + Precisión Geométrica</h3>
+              <p class="text-sm text-brand-texto/75 mt-2 leading-relaxed">
+                El logotipo equilibra la fluidez artesanal de una firma manuscrita (<strong>Amsterdam One / Brittany Signature</strong>) con la legibilidad moderna de una fuente palo seco geométrica (<strong>Century Gothic / Montserrat Light</strong>).
+              </p>
+            </div>
+
+            <!-- Inputs Interactivos de Prueba en Vivo -->
+            <div class="space-y-3 bg-brand-beige/60 p-4 rounded-2xl border border-brand-vinotinto/10">
+              <label class="block text-xs font-bold text-brand-vinotinto uppercase tracking-wider">
+                Prueba la combinación tipográfica en vivo:
+              </label>
+              <div>
+                <span class="text-[11px] text-brand-texto/70 block mb-1">Texto Script (Firma Caligráfica):</span>
+                <input type="text" id="typo-script-input" value="Juanita Peláez" maxlength="28" oninput="updateLiveTypography()" class="w-full px-3.5 py-2 rounded-xl bg-white border border-brand-vinotinto/20 text-sm focus:outline-none focus:border-brand-naranja">
+              </div>
+              <div>
+                <span class="text-[11px] text-brand-texto/70 block mb-1">Texto Sans Serif (Palo Seco Geométrico):</span>
+                <input type="text" id="typo-sans-input" value="VISIÓN" maxlength="24" oninput="updateLiveTypography()" class="w-full px-3.5 py-2 rounded-xl bg-white border border-brand-vinotinto/20 text-sm focus:outline-none focus:border-brand-naranja">
+              </div>
+              <button onclick="resetTypography()" class="text-xs font-semibold text-brand-naranja hover:underline">
+                Restaurar texto original
+              </button>
+            </div>
+          </div>
+
+          <!-- Lienzo de Previsualización Tipográfica -->
+          <div class="lg:col-span-7">
+            <div id="typo-canvas" class="rounded-3xl bg-gradient-to-br from-brand-beige to-brand-beigeDark/70 p-8 sm:p-12 border border-brand-vinotinto/15 text-center relative overflow-hidden min-h-[280px] flex flex-col items-center justify-center">
+              <!-- Estrella superior característica del logotipo (origen de Dani) -->
+              <svg class="w-8 h-8 text-brand-naranja mb-2 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+              </svg>
+
+              <p id="typo-script-preview" class="font-script text-5xl sm:text-6xl lg:text-7xl text-brand-vinotinto leading-tight break-words max-w-full">
+                Juanita Peláez
+              </p>
+              <p id="typo-sans-preview" class="font-geometric text-lg sm:text-2xl font-normal tracking-[0.42em] uppercase text-brand-naranja mt-2">
+                VISIÓN
+              </p>
+
+              <div class="mt-8 pt-4 border-t border-brand-vinotinto/10 flex flex-wrap justify-center gap-4 text-[11px] text-brand-texto/65">
+                <span>Estrella Superior: Chispa de luz (Dani)</span>
+                <span>•</span>
+                <span>Script: Cercanía</span>
+                <span>•</span>
+                <span>Sans Serif: Precisión óptica</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 4: UNIVERSO DANI 3D ("DANI ENCIENDE TU MIRADA") - TEMA OSCURO
+  ====================================================================== -->
+  <section id="universo-dani" class="py-24 lg:py-32 bg-dani-negro text-dani-marfil relative overflow-hidden">
+    <!-- Resplandor ambiental dorado -->
+    <div class="absolute inset-0 gold-radial-glow pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-20">
+      
+      <!-- Cabecera del Lanzamiento -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-dani-dorado/15 border border-dani-dorado/40 text-dani-brillo text-xs font-semibold tracking-widest uppercase">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Lanzamiento Oficial de Mascota 3D</span>
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white">
+          Dani: <span class="text-transparent bg-clip-text bg-gradient-to-r from-dani-dorado via-dani-brillo to-dani-dorado">Enciende tu mirada</span>
+        </h2>
+
+        <p class="text-dani-marfil/80 text-sm sm:text-base leading-relaxed">
+          <strong>Dani nace directamente de la estrella que corona el logotipo de Juanita Peláez Visión.</strong> Aquel destello superior cobra vida en 3D con estética dorada luminosa (<code class="text-dani-dorado">#d4af37</code> / <code class="text-dani-brillo">#e7c870</code>) sobre escenario oscuro (<code class="text-dani-brillo">#0d1015</code>), simbolizando la guía cálida que ilumina la salud visual de toda la familia.
+        </p>
+      </div>
+
+      <!-- ESCENARIO PRINCIPAL DE DANI: RENDER + ATRIBUTOS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+        
+        <!-- Render Principal 3D de Dani (7 cols) -->
+        <div class="lg:col-span-7">
+          <div class="bg-dani-superficie/90 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-dani-dorado/25 shadow-2xl">
+            <div onclick="triggerFileUpload('input-dani-hero')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro/80 p-6 min-h-[360px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
+              <!-- Aura animada de fondo -->
+              <div class="w-40 h-40 rounded-full bg-dani-dorado/10 blur-2xl absolute animate-pulse-glow pointer-events-none"></div>
+
+              <img id="preview-dani-hero" src="" alt="Render 3D Dani Enciende tu mirada" class="hidden w-full h-full max-h-80 object-contain z-10 rounded-xl" />
+
+              <div id="placeholder-dani-hero-info" class="space-y-3 z-10 max-w-sm">
+                <div class="w-11 h-11 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center border border-dani-dorado/30 group-hover:scale-105 transition-transform">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Render principal de Dani</h3>
+                  <p class="text-[11px] text-dani-marfil/60 mt-1">
+                    PNG / WebP · 1920 × 1080 px
+                  </p>
+                </div>
+              </div>
+              <input type="file" id="input-dani-hero" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-dani-hero', 'placeholder-dani-hero-info', 'Render principal de Dani 3D cargado')">
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-[11px] text-dani-marfil/55 px-1">
+              <span>Nacido de la estrella del logotipo · Luz dorada (#d4af37)</span>
+              <button onclick="openSlotSpecsModal(3)" class="text-dani-brillo/90 font-medium hover:underline">Especificaciones 3D</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pilares Conceptuales de Dani (5 cols) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="p-6 rounded-2xl bg-dani-superficie border border-dani-dorado/20 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+                </svg>
+              </div>
+              <h4 class="font-bold text-white text-base">1. Origen: La Estrella del Logotipo</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-dani-marfil/75 leading-relaxed">
+              Dani no es un elemento externo: surge literalmente de la estrella luminosa situada en la parte superior del logotipo de Juanita Peláez Visión, dotando al isotipo de personalidad, movimiento y voz propia.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-dani-superficie border border-dani-dorado/20 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center">
+                <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-white text-base">2. Empatía Multigeneracional</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-dani-marfil/75 leading-relaxed">
+              Diseñado para eliminar el temor de los niños al usar gafas por primera vez y conectar con jóvenes mediante contenido dinámico en redes sociales.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-dani-superficie border border-dani-dorado/20 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-bold text-white text-base">3. Sinergia Cromática</h4>
+            </div>
+            <p class="text-xs sm:text-sm text-dani-marfil/75 leading-relaxed">
+              El dorado cálido (<span class="text-dani-brillo">#e7c870</span>) y el blanco marfil (<span class="text-dani-marfil">#f5f1e6</span>) de Dani dialogan armónicamente con el naranja y el beige institucional.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- STORYBOARD INTERACTIVO DE 5 ACTOS DE DANI -->
+      <div class="bg-dani-superficie rounded-3xl p-6 sm:p-10 border border-dani-dorado/30 shadow-2xl space-y-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-dani-dorado">Guion Audiovisual · Spot de Lanzamiento</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Storyboard Interactivo de 5 Actos</h3>
+          </div>
+
+          <!-- Controles de Reproducción -->
+          <div class="flex items-center justify-between sm:justify-end gap-2.5">
+            <button onclick="prevStoryAct()" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 active:scale-95 text-dani-marfil border border-white/10 transition-all" aria-label="Acto anterior">
+              <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            </button>
+            <button id="btn-autoplay-story" onclick="toggleAutoplayStory()" class="flex-1 sm:flex-initial justify-center px-4 py-3 rounded-xl bg-dani-dorado text-dani-negro font-bold text-xs flex items-center gap-2 hover:bg-dani-brillo active:scale-95 transition-all">
+              <i id="icon-autoplay" data-lucide="play" class="w-4 h-4"></i>
+              <span id="text-autoplay">Reproducir Guion</span>
+            </button>
+            <button onclick="nextStoryAct()" class="p-3 rounded-xl bg-white/5 hover:bg-white/15 active:scale-95 text-dani-marfil border border-white/10 transition-all" aria-label="Siguiente acto">
+              <i data-lucide="chevron-right" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso y Selector de los 5 Actos -->
+        <div class="space-y-3">
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="story-progress-bar" class="h-full bg-gradient-to-r from-dani-dorado to-dani-brillo transition-all duration-500" style="width: 20%;"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 sm:gap-2.5">
+            <button onclick="setStoryAct(0)" id="act-btn-0" class="act-btn p-3 rounded-xl bg-dani-dorado/20 border border-dani-dorado text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-brillo block">Acto 01</span>
+              <span class="text-xs font-semibold text-white">El Despertar</span>
+            </button>
+            <button onclick="setStoryAct(1)" id="act-btn-1" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 02</span>
+              <span class="text-xs font-semibold text-dani-marfil">La Exploración</span>
+            </button>
+            <button onclick="setStoryAct(2)" id="act-btn-2" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 03</span>
+              <span class="text-xs font-semibold text-dani-marfil">El Enfoque</span>
+            </button>
+            <button onclick="setStoryAct(3)" id="act-btn-3" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 04</span>
+              <span class="text-xs font-semibold text-dani-marfil">Cercanía Familiar</span>
+            </button>
+            <button onclick="setStoryAct(4)" id="act-btn-4" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all col-span-2 sm:col-span-1">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 05</span>
+              <span class="text-xs font-semibold text-dani-marfil">Identidad de Marca</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Escenario Visual Dinámico del Acto Seleccionado (Con Soporte Swipe Táctil) -->
+        <div id="story-stage-card" class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center bg-dani-negro/85 p-5 sm:p-8 rounded-2xl border border-white/10 touch-pan-y select-none">
+          <!-- Visualizador SVG Animado de la Escena -->
+          <div class="lg:col-span-5 flex flex-col items-center justify-center min-h-[200px] sm:min-h-[220px] rounded-2xl bg-gradient-to-b from-dani-superficie to-dani-negro border border-dani-dorado/20 p-5 sm:p-6 relative overflow-hidden">
+            <div id="story-visual-svg" class="w-full flex items-center justify-center transition-all duration-500">
+              <!-- Se actualiza dinámicamente vía JS -->
+            </div>
+            <span class="sm:hidden text-[10px] text-dani-marfil/45 mt-2">Desliza ← o → para cambiar de acto</span>
+          </div>
+        </div>
+
+        <!-- Barra de Progreso y Selector de los 5 Actos -->
+        <div class="space-y-3">
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div id="story-progress-bar" class="h-full bg-gradient-to-r from-dani-dorado to-dani-brillo transition-all duration-500" style="width: 20%;"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+            <button onclick="setStoryAct(0)" id="act-btn-0" class="act-btn p-3 rounded-xl bg-dani-dorado/20 border border-dani-dorado text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-brillo block">Acto 01</span>
+              <span class="text-xs font-semibold text-white">El Despertar</span>
+            </button>
+            <button onclick="setStoryAct(1)" id="act-btn-1" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 02</span>
+              <span class="text-xs font-semibold text-dani-marfil">La Exploración</span>
+            </button>
+            <button onclick="setStoryAct(2)" id="act-btn-2" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 03</span>
+              <span class="text-xs font-semibold text-dani-marfil">El Enfoque</span>
+            </button>
+            <button onclick="setStoryAct(3)" id="act-btn-3" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 04</span>
+              <span class="text-xs font-semibold text-dani-marfil">Cercanía Familiar</span>
+            </button>
+            <button onclick="setStoryAct(4)" id="act-btn-4" class="act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all col-span-2 sm:col-span-1">
+              <span class="text-[10px] font-bold uppercase text-dani-marfil/60 block">Acto 05</span>
+              <span class="text-xs font-semibold text-dani-marfil">Identidad de Marca</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Escenario Visual Dinámico del Acto Seleccionado -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-dani-negro/85 p-6 sm:p-8 rounded-2xl border border-white/10">
+          <!-- Visualizador SVG Animado de la Escena -->
+          <div class="lg:col-span-5 flex items-center justify-center min-h-[220px] rounded-2xl bg-gradient-to-b from-dani-superficie to-dani-negro border border-dani-dorado/20 p-6 relative overflow-hidden">
+            <div id="story-visual-svg" class="w-full flex items-center justify-center transition-all duration-500">
+              <!-- Se actualiza dinámicamente vía JS -->
+            </div>
+          </div>
+
+          <!-- Descripción Narrativa y Dirección de Cámara -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span id="story-act-badge" class="px-3 py-1 rounded-full bg-dani-dorado text-dani-negro text-xs font-bold">
+                ACTO 1 DE 5 · 00:00 - 00:05s
+              </span>
+              <span id="story-camera-badge" class="px-3 py-1 rounded-full bg-white/10 text-dani-brillo text-xs font-medium">
+                Plano General · Iluminación Tenue
+              </span>
+            </div>
+
+            <h4 id="story-act-title" class="text-2xl font-bold text-white">
+              El Despertar: La primera chispa dorada
+            </h4>
+
+            <p id="story-act-desc" class="text-sm sm:text-base text-dani-marfil/85 leading-relaxed">
+              En un entorno oscuro y ligeramente desenfocado (#0d1015), Dani emerge suavemente encendiendo una chispa dorada cálida en su interior. La luz simboliza el inicio de la claridad visual y despierta la curiosidad del espectador.
+            </p>
+
+            <div class="p-4 rounded-xl bg-white/5 border border-dani-dorado/20 flex items-start gap-3">
+              <i data-lucide="volume-2" class="w-5 h-5 text-dani-brillo shrink-0 mt-0.5"></i>
+              <div class="text-xs">
+                <span class="font-bold text-dani-brillo uppercase tracking-wider block">Voz en Off / Mensaje Clave:</span>
+                <p id="story-act-quote" class="text-dani-marfil/90 italic mt-0.5">
+                  «A veces el mundo parece perder nitidez... hasta que una nueva luz enciende tu mirada.»
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 5: ESTRATEGIA (MATRIZ DE TENDENCIAS Y LABORATORIO GESTALT)
+  ====================================================================== -->
+  <section id="estrategia" class="py-20 lg:py-28 bg-brand-beige">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+      
+      <!-- BLOQUE 5A: MATRIZ DE TENDENCIAS (PASADO, PRESENTE, FUTURO) -->
+      <div class="space-y-10 reveal">
+        <div class="max-w-3xl mx-auto text-center space-y-3">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-naranja">Prospectiva Estratégica</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brand-vinotinto tracking-tight">
+            Matriz de Tendencias: Evolución de la Óptica
+          </h2>
+          <p class="text-brand-texto/80 text-sm sm:text-base">
+            Filtra o explora cada horizonte temporal para comprender cómo Juanita Peláez Visión transita desde la óptica tradicional de barrio hacia un ecosistema digital liderado por Dani.
+          </p>
+        </div>
+
+        <!-- Filtros de la Matriz -->
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button onclick="filterTrends('all')" id="trend-filter-all" class="trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-brand-vinotinto text-white shadow-sm transition-all">
+            Vista Completa (3 Horizontes)
+          </button>
+          <button onclick="filterTrends('pasado')" id="trend-filter-pasado" class="trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-white text-brand-texto border border-brand-vinotinto/15 hover:bg-brand-beigeDark transition-all">
+            Pasado · Tradición Local
+          </button>
+          <button onclick="filterTrends('presente')" id="trend-filter-presente" class="trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-white text-brand-texto border border-brand-vinotinto/15 hover:bg-brand-beigeDark transition-all">
+            Presente · Identidad Digital
+          </button>
+          <button onclick="filterTrends('futuro')" id="trend-filter-futuro" class="trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-white text-brand-texto border border-brand-vinotinto/15 hover:bg-brand-beigeDark transition-all">
+            Futuro · Dani 3D &amp; Software
+          </button>
+        </div>
+
+        <!-- Tarjetas de la Matriz de Tendencias -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Columna Pasado -->
+          <div data-trend="pasado" class="trend-card bg-white rounded-3xl p-7 border border-brand-vinotinto/10 shadow-sm flex flex-col justify-between space-y-6 transition-all">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-brand-beigeDark text-brand-texto text-xs font-bold">01 · PASADO (2023 - 2024)</span>
+                <i data-lucide="history" class="w-5 h-5 text-brand-texto/50"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-vinotinto">Idea, Minilocal y Venta Social</h3>
+              <p class="text-sm text-brand-texto/80 leading-relaxed">
+                Tras gestarse como idea en 2023, en 2024 operó desde un minilocal atendiendo a conocidos y gestionando pedidos de monturas mediante publicaciones directas en Facebook.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-beigeDark space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-brand-texto/75">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-vinotinto"></i>
+                <span>Validación orgánica con conocidos y Facebook</span>
+              </div>
+              <div class="flex items-center gap-2 text-brand-texto/75">
+                <i data-lucide="alert-circle" class="w-4 h-4 text-brand-naranja"></i>
+                <span>Espacio físico reducido antes de Las Ferias</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Presente -->
+          <div data-trend="presente" class="trend-card bg-white rounded-3xl p-7 border-2 border-brand-naranja shadow-md flex flex-col justify-between space-y-6 transition-all">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-brand-naranja text-white text-xs font-bold">02 · PRESENTE (2025 - HOY)</span>
+                <i data-lucide="compass" class="w-5 h-5 text-brand-naranja"></i>
+              </div>
+              <h3 class="text-xl font-bold text-brand-vinotinto">Sede en Las Ferias e Identidad Digital</h3>
+              <p class="text-sm text-brand-texto/80 leading-relaxed">
+                Desde inicios de 2025 consolidamos nuestra sede física en el Barrio Las Ferias (Ibagué), articulando la paleta cálida institucional (Vinotinto, Naranja y Beige) con este micrositio interactivo.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-brand-beigeDark space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-brand-texto/85 font-medium">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-naranja"></i>
+                <span>Atención integral presencial en Las Ferias</span>
+              </div>
+              <div class="flex items-center gap-2 text-brand-texto/85 font-medium">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-naranja"></i>
+                <span>Identidad coronada por la estrella guía</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Futuro -->
+          <div data-trend="futuro" class="trend-card bg-dani-negro text-dani-marfil rounded-3xl p-7 border border-dani-dorado/40 shadow-xl flex flex-col justify-between space-y-6 transition-all">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-dani-dorado text-dani-negro text-xs font-bold">03 · FUTURO</span>
+                <i data-lucide="rocket" class="w-5 h-5 text-dani-brillo"></i>
+              </div>
+              <h3 class="text-xl font-bold text-white">Dani 3D Omnicanal y Software Interno</h3>
+              <p class="text-sm text-dani-marfil/80 leading-relaxed">
+                Integración de <strong>Dani</strong> como embajador 3D en animaciones, realidad aumentada (probador virtual de monturas), pedagogía infantil y puesta en marcha de nuestro software interno de ventas y empleados.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-white/10 space-y-2 text-xs">
+              <div class="flex items-center gap-2 text-dani-brillo">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Mascota 3D interactiva y filtros AR</span>
+              </div>
+              <div class="flex items-center gap-2 text-dani-brillo">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+                <span>Software propio de gestión y control</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- BLOQUE 5B: LABORATORIO INTERACTIVO DE LEYES DE LA GESTALT -->
+      <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-brand-vinotinto/10 space-y-8 reveal">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-brand-beigeDark pb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-brand-naranja">Psicología de la Percepción Visual</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-brand-vinotinto mt-1">Laboratorio Interactivo: Principios de la Gestalt</h3>
+            <p class="text-sm text-brand-texto/75 mt-1 max-w-2xl">
+              Selecciona cada principio perceptivo para observar en el diagrama interactivo cómo diseñamos la identidad de <strong>Juanita Peláez Visión</strong> y la composición de <strong>Dani</strong>.
+            </p>
+          </div>
+          <span class="text-xs font-semibold px-3.5 py-1.5 rounded-full bg-brand-vinotinto/10 text-brand-vinotinto self-start lg:self-auto">
+            4 Leyes Aplicadas
+          </span>
+        </div>
+
+        <!-- Botones de las 4 Leyes de la Gestalt -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="selectGestalt('figura-fondo')" id="gestalt-btn-figura-fondo" class="gestalt-btn p-4 rounded-2xl bg-brand-vinotinto text-white text-left transition-all shadow-md">
+            <span class="text-[11px] uppercase tracking-wider opacity-80 block">Principio 01</span>
+            <span class="font-bold text-sm sm:text-base">Figura - Fondo</span>
+          </button>
+
+          <button onclick="selectGestalt('cierre')" id="gestalt-btn-cierre" class="gestalt-btn p-4 rounded-2xl bg-brand-beige/70 text-brand-texto hover:bg-brand-beigeDark text-left transition-all">
+            <span class="text-[11px] uppercase tracking-wider text-brand-naranja font-semibold block">Principio 02</span>
+            <span class="font-bold text-sm sm:text-base text-brand-vinotinto">Ley de Cierre</span>
+          </button>
+
+          <button onclick="selectGestalt('continuidad')" id="gestalt-btn-continuidad" class="gestalt-btn p-4 rounded-2xl bg-brand-beige/70 text-brand-texto hover:bg-brand-beigeDark text-left transition-all">
+            <span class="text-[11px] uppercase tracking-wider text-brand-naranja font-semibold block">Principio 03</span>
+            <span class="font-bold text-sm sm:text-base text-brand-vinotinto">Continuidad</span>
+          </button>
+
+          <button onclick="selectGestalt('similitud')" id="gestalt-btn-similitud" class="gestalt-btn p-4 rounded-2xl bg-brand-beige/70 text-brand-texto hover:bg-brand-beigeDark text-left transition-all">
+            <span class="text-[11px] uppercase tracking-wider text-brand-naranja font-semibold block">Principio 04</span>
+            <span class="font-bold text-sm sm:text-base text-brand-vinotinto">Proximidad y Similitud</span>
+          </button>
+        </div>
+
+        <!-- Lienzo Demostrativo Gestalt -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-brand-beige/50 p-6 sm:p-8 rounded-2xl border border-brand-vinotinto/10">
+          <!-- Diagrama SVG Interactivo -->
+          <div id="gestalt-diagram-box" class="lg:col-span-6 rounded-2xl bg-dani-negro p-6 min-h-[260px] flex items-center justify-center relative overflow-hidden shadow-inner">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+
+          <!-- Explicación Teórica y Aplicación a la Marca -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-naranja/15 text-brand-naranja text-xs font-bold">
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span id="gestalt-tag">Contraste Luminoso &amp; Jerarquía</span>
+            </div>
+
+            <h4 id="gestalt-title" class="text-xl sm:text-2xl font-bold text-brand-vinotinto">
+              Figura - Fondo: El brillo de Dani guía la mirada
+            </h4>
+
+            <p id="gestalt-desc" class="text-sm sm:text-base text-brand-texto/85 leading-relaxed">
+              El cerebro humano separa de inmediato el objeto protagonista (figura) del entorno que lo rodea (fondo). Al situar el resplandor dorado (#d4af37 / #e7c870) de Dani sobre un fondo oscuro profundo (#0d1015) —o el vinotinto sobre beige (#f4ede4)— logramos una lectura instantánea sin esfuerzo visual.
+            </p>
+
+            <div class="p-4 rounded-xl bg-white border border-brand-vinotinto/10">
+              <span class="text-xs font-bold text-brand-vinotinto uppercase tracking-wider block">Impacto en Salud Visual:</span>
+              <p id="gestalt-impact" class="text-xs sm:text-sm text-brand-texto/75 mt-1">
+                Reduce la fatiga ocular en pacientes con sensibilidad a la luz y jerarquiza los llamados a la acción en entornos digitales.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECCIÓN 6: GALERÍA DE DIRECCIÓN DE ARTE
+  ====================================================================== -->
+  <section id="galeria" class="py-20 lg:py-28 bg-brand-beigeDark/50 border-t border-brand-vinotinto/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 reveal">
+        <div class="space-y-2 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand-naranja">Producción Visual</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-brand-vinotinto tracking-tight">
+            Galería de Dirección de Arte de Dani
+          </h2>
+          <p class="text-sm sm:text-base text-brand-texto/80">
+            Haz clic sobre cada encuadre para cargar los renders 3D del personaje y visualizar la serie completa de planos cinematográficos.
+          </p>
+        </div>
+
+        <button onclick="openSlotSpecsModal(4)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-brand-vinotinto border border-brand-vinotinto/20 text-xs font-bold hover:bg-brand-vinotinto hover:text-white transition-all self-start md:self-auto">
+          <i data-lucide="file-check" class="w-4 h-4"></i>
+          <span>Ver Guía de Planos 3D</span>
+        </button>
+      </div>
+
+      <!-- Grid de 3 Planos de Dirección de Arte -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        
+        <!-- Plano 1: Plano General -->
+        <div class="bg-white rounded-3xl p-4 shadow-md border border-brand-vinotinto/10 flex flex-col justify-between space-y-3">
+          <div onclick="triggerFileUpload('input-art-1')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro p-6 min-h-[280px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
+            <img id="preview-art-1" src="" alt="Plano General Dani 3D" class="hidden w-full h-64 object-cover rounded-xl z-10" />
+            <div id="placeholder-art-1-info" class="space-y-2 z-10">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="maximize" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-medium text-white">Plano general</h3>
+              <p class="text-[11px] text-dani-marfil/60">
+                1080 × 1350 px
+              </p>
+            </div>
+            <input type="file" id="input-art-1" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-art-1', 'placeholder-art-1-info', 'Plano General cargado')">
+          </div>
+
+          <p class="text-xs text-brand-texto/75 px-1">
+            <strong>Cuerpo completo:</strong> Dani iluminando el entorno oscuro (#0d1015) con su aura dorada.
+          </p>
+        </div>
+
+        <!-- Plano 2: Plano Medio con Gafas -->
+        <div class="bg-white rounded-3xl p-4 shadow-md border border-brand-vinotinto/10 flex flex-col justify-between space-y-3">
+          <div onclick="triggerFileUpload('input-art-2')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro p-6 min-h-[280px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
+            <img id="preview-art-2" src="" alt="Plano Medio Dani con Gafas" class="hidden w-full h-64 object-cover rounded-xl z-10" />
+            <div id="placeholder-art-2-info" class="space-y-2 z-10">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="glasses" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-medium text-white">Plano medio</h3>
+              <p class="text-[11px] text-dani-marfil/60">
+                1080 × 1350 px
+              </p>
+            </div>
+            <input type="file" id="input-art-2" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-art-2', 'placeholder-art-2-info', 'Plano Medio con gafas cargado')">
+          </div>
+
+          <p class="text-xs text-brand-texto/75 px-1">
+            <strong>Interacción óptica:</strong> Dani junto a monturas y lentes con destellos dorados.
+          </p>
+        </div>
+
+        <!-- Plano 3: Primer Plano Iluminación y Textura -->
+        <div class="bg-white rounded-3xl p-4 shadow-md border border-brand-vinotinto/10 flex flex-col justify-between space-y-3">
+          <div onclick="triggerFileUpload('input-art-3')" class="placeholder-slot-dark cursor-pointer rounded-2xl bg-dani-negro p-6 min-h-[280px] flex flex-col items-center justify-center text-center group relative overflow-hidden">
+            <img id="preview-art-3" src="" alt="Primer Plano Textura Dani 3D" class="hidden w-full h-64 object-cover rounded-xl z-10" />
+            <div id="placeholder-art-3-info" class="space-y-2 z-10">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-dani-dorado/15 text-dani-brillo flex items-center justify-center group-hover:scale-105 transition-transform">
+                <i data-lucide="sun-medium" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-medium text-white">Plano detalle</h3>
+              <p class="text-[11px] text-dani-marfil/60">
+                1080 × 1350 px
+              </p>
+            </div>
+            <input type="file" id="input-art-3" accept="image/*" class="hidden" onchange="handleImagePreview(event, 'preview-art-3', 'placeholder-art-3-info', 'Primer Plano cargado')">
+          </div>
+
+          <p class="text-xs text-brand-texto/75 px-1">
+            <strong>Luz y textura:</strong> Detalle expresivo de la mirada de Dani y acabados dorados (#d4af37).
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER / PIE DE PÁGINA ACADÉMICO Y DE MARCA
+  ====================================================================== -->
+  <footer class="bg-brand-vinotinto text-brand-beige pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        
+        <div class="md:col-span-5 space-y-3">
+          <div>
+            <!-- Estrella superior en el logotipo del footer -->
+            <svg class="w-5 h-5 text-brand-naranjaLight mb-1" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/>
+            </svg>
+            <span class="font-script text-4xl text-white block">Juanita Peláez</span>
+            <span class="font-geometric text-xs tracking-[0.35em] uppercase text-brand-naranjaLight font-semibold">Visión · Óptica Familiar</span>
+          </div>
+          <p class="text-xs sm:text-sm text-brand-beige/80 leading-relaxed max-w-md">
+            Cuidado integral de la salud visual en el Barrio Las Ferias, Ibagué, Tolima. Exámenes de optometría, lentes formulados, monturas y asesoría personalizada con calidez humana.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5 text-xs sm:text-sm">
+          <h4 class="font-bold text-white uppercase tracking-wider text-xs">Navegación del Proyecto</h4>
+          <ul class="space-y-1.5 text-brand-beige/80">
+            <li><a href="#historia" class="hover:text-brand-naranjaLight transition-colors">Origen, Naming y Buyer Personas</a></li>
+            <li><a href="#identidad" class="hover:text-brand-naranjaLight transition-colors">Paleta Corporativa y Tipografía</a></li>
+            <li><a href="#universo-dani" class="hover:text-brand-naranjaLight transition-colors">Lanzamiento «Dani: Enciende tu mirada»</a></li>
+            <li><a href="#estrategia" class="hover:text-brand-naranjaLight transition-colors">Matriz de Tendencias y Leyes Gestalt</a></li>
+            <li><a href="#galeria" class="hover:text-brand-naranjaLight transition-colors">Galería de Dirección de Arte</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-bold text-white uppercase tracking-wider text-xs">Créditos Académicos</h4>
+          <div class="p-4 rounded-2xl bg-black/20 border border-white/10 space-y-1.5 text-xs">
+            <p class="font-semibold text-white">Yulian Santiago Torres Hoya</p>
+            <p class="text-brand-naranjaLight font-medium">Universidad del Tolima</p>
+            <p class="text-brand-beige/75">Asignatura: Estrategia de Marca y Contenidos Digitales</p>
+            <p class="text-brand-beige/60 pt-1">Ibagué, Tolima · Colombia</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-beige/70">
+        <p>© 2026 Juanita Peláez Visión · Todos los derechos reservados.</p>
+        <p>Desarrollado como micrositio interactivo de presentación de marca.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL DE ESPECIFICACIONES TÉCNICAS DE PLACEHOLDERS / CRÉDITOS
+  ====================================================================== -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-brand-vinotinto/15 space-y-5 relative animate-fade-in">
+      <button onclick="closeModal()" class="absolute top-5 right-5 p-2 rounded-full bg-brand-beige text-brand-vinotinto hover:bg-brand-vinotinto hover:text-white transition-colors" aria-label="Cerrar ventana">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-naranja/15 text-brand-naranja text-xs font-bold">
+        <i data-lucide="info" class="w-3.5 h-3.5"></i>
+        <span id="modal-badge">Ficha Técnica</span>
+      </div>
+
+      <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-brand-vinotinto">
+        Título del Modal
+      </h3>
+
+      <div id="modal-body" class="text-sm text-brand-texto/85 space-y-3 leading-relaxed">
+        <!-- Contenido dinámico -->
+      </div>
+
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeModal()" class="px-5 py-2.5 rounded-xl bg-brand-vinotinto text-white text-xs font-bold hover:bg-brand-vinotintoDark transition-colors">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA INTERACTIVA EN JAVASCRIPT
+  ====================================================================== -->
+  <script>
+    // Inicializar iconos Lucide
+    lucide.createIcons();
+
+    // 1. MENÚ MÓVIL
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // 2. NOTIFICACIONES FLOTANTES (TOAST)
+    let toastTimeout;
+    function showToast(title, msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    // 3. CARGA Y PREVISUALIZACIÓN LOCAL EN ESPACIOS RESERVADOS (PLACEHOLDERS)
+    function triggerFileUpload(inputId) {
+      document.getElementById(inputId).click();
+    }
+
+    function handleImagePreview(event, imgId, placeholderInfoId, successLabel) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const imgEl = document.getElementById(imgId);
+        const infoEl = document.getElementById(placeholderInfoId);
+        imgEl.src = e.target.result;
+        imgEl.classList.remove('hidden');
+        infoEl.classList.add('hidden');
+        showToast('Imagen aplicada', `${successLabel} (${file.name})`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // 4. SELECTOR INTERACTIVO DE SIGNIFICADO DEL NOMBRE
+    const nameData = {
+      juanita: {
+        title: '«Juanita»: Raíz materna, empatía y calidez familiar',
+        desc: 'Inspirado en la figura materna, representa la cercanía genuina con cada paciente que cruza la puerta de la óptica. No somos un despacho frío: escuchamos, asesoramos con paciencia y cuidamos la salud visual de cada familia ibaguereña como si fuera la propia.',
+        attr: 'Cercanía Humana & Confianza',
+        sub: 'Atención personalizada en el Barrio Las Ferias.'
+      },
+      pelaez: {
+        title: '«Peláez»: Herencia paterna, tradición y continuidad',
+        desc: 'Simboliza el apellido familiar, el respaldo ético y el compromiso a largo plazo con la comunidad del Tolima. Es la solidez estructural que garantiza responsabilidad profesional en cada fórmula y tratamiento.',
+        attr: 'Respaldo, Tradición & Solidez',
+        sub: 'Compromiso generacional con Ibagué.'
+      },
+      vision: {
+        title: '«Visión»: Salud visual y proyección hacia el futuro',
+        desc: 'Define tanto nuestra especialidad clínica (optometría, lentes y cuidado ocular) como nuestra mirada innovadora hacia el mañana: digitalización, el lanzamiento de Dani 3D y software interno de gestión.',
+        attr: 'Claridad Clínica & Innovación',
+        sub: 'Proyección tecnológica y bienestar ocular.'
+      }
+    };
+
+    function selectNamePart(part) {
+      // Actualizar estilos de botones
+      ['juanita', 'pelaez', 'vision'].forEach(key => {
+        const btn = document.getElementById(`btn-name-${key}`);
+        if (key === part) {
+          btn.className = 'name-tab active p-5 rounded-2xl border-2 border-brand-vinotinto bg-brand-vinotinto text-white text-left transition-all shadow-md';
+          btn.querySelector('span:first-child').className = 'text-[11px] uppercase tracking-widest opacity-80 block mb-1';
+          if (key !== 'vision') btn.querySelector('span:last-child').className = 'font-script text-4xl text-white block';
+          else btn.querySelector('span:last-child').className = 'font-geometric text-2xl font-semibold tracking-[0.25em] uppercase text-white block mt-1.5';
+        } else {
+          btn.className = 'name-tab p-5 rounded-2xl border-2 border-brand-beigeDark bg-brand-beige/50 text-brand-texto hover:border-brand-vinotinto/40 text-left transition-all';
+          btn.querySelector('span:first-child').className = 'text-[11px] uppercase tracking-widest text-brand-naranja font-semibold block mb-1';
+          if (key !== 'vision') btn.querySelector('span:last-child').className = 'font-script text-4xl text-brand-vinotinto block';
+          else btn.querySelector('span:last-child').className = 'font-geometric text-2xl font-semibold tracking-[0.25em] uppercase text-brand-vinotinto block mt-1.5';
+        }
+      });
+
+      const info = nameData[part];
+      document.getElementById('name-detail-title').textContent = info.title;
+      document.getElementById('name-detail-desc').textContent = info.desc;
+      document.getElementById('name-detail-attr').textContent = info.attr;
+      document.getElementById('name-detail-sub').textContent = info.sub;
+    }
+
+    // 5. PESTAÑAS DE BUYER PERSONAS
+    const buyerData = {
+      familias: {
+        badge: 'Núcleo Central · Barrio Las Ferias',
+        title: 'Padres y madres que buscan confianza y economía',
+        desc: 'Valoran la honestidad en el diagnóstico optométrico, precios justos y un lugar cercano en su barrio donde puedan llevar tanto a los abuelos como a los hijos con total tranquilidad.',
+        tags: ['Asesoría honesta', 'Garantía en fórmulas', 'Trato cálido'],
+        dani: 'Dani actúa como un guía amigable que explica de manera sencilla por qué es importante revisar la vista en familia una vez al año, generando recordación positiva en redes sociales.'
+      },
+      jovenes: {
+        badge: 'Audiencia Digital · Estudiantes y Creadores',
+        title: 'Jóvenes conectados que buscan estilo y protección digital',
+        desc: 'Pasan muchas horas frente a pantallas (celulares y computadores en la universidad o trabajo). Buscan monturas modernas y filtros antirreflejo/luz azul a precios accesibles.',
+        tags: ['Filtro Luz Azul', 'Monturas en tendencia', 'Cotización rápida'],
+        dani: 'A través de piezas animadas en Instagram y TikTok, Dani muestra de forma dinámica cómo proteger la mirada frente a las pantallas sin perder estilo.'
+      },
+      adultos: {
+        badge: 'Salud Ocupacional y Bienestar',
+        title: 'Adultos y trabajadores que requieren precisión visual',
+        desc: 'Conductores, comerciantes y profesionales de Ibagué que necesitan lentes progresivos, bifocales o gotas oftálmicas lubricantes para rendir cómodamente en su jornada.',
+        tags: ['Lentes progresivos', 'Gotas oftálmicas', 'Examen preciso'],
+        dani: 'El haz de luz dorado de Dani refuerza el mensaje de nitidez, seguridad al conducir y descanso visual durante toda la jornada.'
+      },
+      ninos: {
+        badge: 'Público Infantil · Primera Experiencia Óptica',
+        title: 'Niños y niñas que reciben sus primeras gafas',
+        desc: 'Suelen sentir nervios o timidez ante el examen visual. Necesitan un entorno cálido, paciente y divertido que transforme el uso de gafas en un superpoder.',
+        tags: ['Monturas resistentes', 'Paciencia clínica', 'Experiencia amigable'],
+        dani: 'Dani es su compañero luminoso: en las piezas gráficas y en consulta, Dani celebra que usar gafas «enciende su mirada» para aprender y jugar mejor.'
+      }
+    };
+
+    function selectBuyerPersona(key) {
+      ['familias', 'jovenes', 'adultos', 'ninos'].forEach(k => {
+        const tab = document.getElementById(`tab-bp-${k}`);
+        if (k === key) {
+          tab.className = 'bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-vinotinto text-white shadow-sm transition-all';
+        } else {
+          tab.className = 'bp-tab px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-brand-beige text-brand-texto hover:bg-brand-beigeDark transition-all';
+        }
+      });
+
+      const d = buyerData[key];
+      document.getElementById('bp-badge').textContent = d.badge;
+      document.getElementById('bp-title').textContent = d.title;
+      document.getElementById('bp-desc').textContent = d.desc;
+      document.getElementById('bp-dani-role').textContent = d.dani;
+
+      const tagsEl = document.getElementById('bp-tags');
+      tagsEl.innerHTML = d.tags.map(t => `<span class="text-xs px-3 py-1 rounded-lg bg-white border border-brand-vinotinto/10 font-medium text-brand-vinotinto">${t}</span>`).join('');
+    }
+
+    // 6. COPIAR CÓDIGO HEX AL PORTAPAPELES
+    function copyColorHex(hex, name) {
+      const tempInput = document.createElement('input');
+      tempInput.value = hex;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Color copiado: ${hex}`, `${name} listo para pegar en tu diseño.`);
+    }
+
+    // 7. VISOR TIPOGRÁFICO EN VIVO
+    function updateLiveTypography() {
+      const scriptVal = document.getElementById('typo-script-input').value || 'Juanita Peláez';
+      const sansVal = document.getElementById('typo-sans-input').value || 'VISIÓN';
+      document.getElementById('typo-script-preview').textContent = scriptVal;
+      document.getElementById('typo-sans-preview').textContent = sansVal;
+    }
+
+    function resetTypography() {
+      document.getElementById('typo-script-input').value = 'Juanita Peláez';
+      document.getElementById('typo-sans-input').value = 'VISIÓN';
+      updateLiveTypography();
+    }
+
+    // 8. STORYBOARD INTERACTIVO DE 5 ACTOS DE DANI
+    const storyActs = [
+      {
+        badge: 'ACTO 1 DE 5 · 00:00 - 00:05s',
+        camera: 'Plano General · Estrella del Logotipo',
+        title: 'El Despertar: La estrella del logotipo cobra vida',
+        desc: 'En un entorno oscuro (#0d1015), la estrella luminosa situada en la parte superior de la marca Juanita Peláez Visión destella con fuerza (#d4af37) y se transforma en Dani, encendiendo la chispa de claridad visual.',
+        quote: '«De la estrella que guía nuestra mirada... nace una nueva luz para iluminar la tuya.»',
+        svg: `
+          <svg viewBox="0 0 220 160" class="w-52 h-40">
+            <defs>
+              <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e7c870" stop-opacity="0.9"/>
+                <stop offset="55%" stop-color="#d4af37" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#0d1015" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="110" cy="80" r="68" fill="url(#glow1)"/>
+            <path d="M110 24 L119 66 L162 75 L119 84 L110 126 L101 84 L58 75 L101 66 Z" fill="#e7c870" stroke="#f5f1e6" stroke-width="2"/>
+          </svg>
+        `
+      },
+      {
+        badge: 'ACTO 2 DE 5 · 00:05 - 00:11s',
+        camera: 'Plano Seguimiento · Óptica Acogedora',
+        title: 'La Exploración: Curiosidad entre monturas y lentes',
+        desc: 'Dani recorre con agilidad el espacio óptico, iluminando monturas elegantes y cristales. Cada superficie reflejada toma tonos cálidos marfil y dorado, invitando a descubrir el estilo ideal.',
+        quote: '«Explora cada detalle, descubre la montura que refleja quién eres.»',
+        svg: `
+          <svg viewBox="0 0 220 160" class="w-52 h-40">
+            <rect x="35" y="58" width="58" height="44" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
+            <rect x="127" y="58" width="58" height="44" rx="14" fill="none" stroke="#d4af37" stroke-width="4"/>
+            <path d="M93 75 Q110 67 127 75" fill="none" stroke="#e7c870" stroke-width="4"/>
+            <path d="M110 22 L113 32 L123 35 L113 38 L110 48 L107 38 L97 35 L107 32 Z" fill="#e7c870"/>
+            <path d="M50 93 L75 67" stroke="#f5f1e6" stroke-width="2" opacity="0.6"/>
+            <path d="M142 93 L167 67" stroke="#f5f1e6" stroke-width="2" opacity="0.6"/>
+          </svg>
+        `
+      },
+      {
+        badge: 'ACTO 3 DE 5 · 00:11 - 00:17s',
+        camera: 'Primer Plano Óptico · Haz de Luz',
+        title: 'El Enfoque: Precisión en el examen visual',
+        desc: 'Un haz de luz dorada proyectado por Dani atraviesa un lente oftálmico, concentrando los rayos dispersos en un punto focal nítido. Representa la exactitud del examen de optometría.',
+        quote: '«La precisión clínica que transforma cada imagen borrosa en total claridad.»',
+        svg: `
+          <svg viewBox="0 0 220 160" class="w-52 h-40">
+            <line x1="20" y1="50" x2="105" y2="65" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="20" y1="80" x2="105" y2="80" stroke="#e7c870" stroke-width="3"/>
+            <line x1="20" y1="110" x2="105" y2="95" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <ellipse cx="110" cy="80" rx="12" ry="48" fill="#e7c870" fill-opacity="0.25" stroke="#f5f1e6" stroke-width="2.5"/>
+            <line x1="115" y1="65" x2="185" y2="80" stroke="#e7c870" stroke-width="2.5"/>
+            <line x1="115" y1="80" x2="185" y2="80" stroke="#f5f1e6" stroke-width="3"/>
+            <line x1="115" y1="95" x2="185" y2="80" stroke="#e7c870" stroke-width="2.5"/>
+            <circle cx="185" cy="80" r="8" fill="#f5f1e6"/>
+          </svg>
+        `
+      },
+      {
+        badge: 'ACTO 4 DE 5 · 00:17 - 00:24s',
+        camera: 'Plano Medio · Calidez Humana',
+        title: 'La Cercanía Familiar: Acompañando generaciones',
+        desc: 'Dani flota cálidamente junto a niños, jóvenes y adultos, irradiando confianza y alegría. La escena transiciona hacia tonos acogedores que evocan la atención familiar en Las Ferias, Ibagué.',
+        quote: '«Desde los más pequeños hasta los abuelos, cuidamos la mirada de toda tu familia.»',
+        svg: `
+          <svg viewBox="0 0 220 160" class="w-52 h-40">
+            <circle cx="70" cy="92" r="18" fill="none" stroke="#dd7a22" stroke-width="3"/>
+            <circle cx="110" cy="80" r="22" fill="none" stroke="#e7c870" stroke-width="3.5"/>
+            <circle cx="150" cy="96" r="15" fill="none" stroke="#d4af37" stroke-width="3"/>
+            <path d="M110 18 L114 30 L126 34 L114 38 L110 50 L106 38 L94 34 L106 30 Z" fill="#e7c870"/>
+            <path d="M55 128 Q110 108 165 128" fill="none" stroke="#f5f1e6" stroke-width="2" opacity="0.5"/>
+          </svg>
+        `
+      },
+      {
+        badge: 'ACTO 5 DE 5 · 00:24 - 00:30s',
+        camera: 'Cierre Institucional · Estrella de Marca',
+        title: 'Identidad de Marca: Dani regresa a coronar el logotipo',
+        desc: 'Dani realiza un giro luminoso que traza en el aire la firma caligráfica «Juanita Peláez» junto a «Visión» en palo seco, posándose en la cima como la estrella de la marca: «Dani: Enciende tu mirada».',
+        quote: '«Juanita Peláez Visión · Dani enciende tu mirada.»',
+        svg: `
+          <svg viewBox="0 0 220 160" class="w-52 h-40">
+            <rect x="25" y="32" width="170" height="96" rx="20" fill="#151922" stroke="#d4af37" stroke-width="2"/>
+            <path d="M110 43 L113 54 L124 57 L113 60 L110 71 L107 60 L96 57 L107 54 Z" fill="#e7c870"/>
+            <text x="110" y="92" text-anchor="middle" fill="#f5f1e6" font-family="Georgia, serif" font-style="italic" font-size="18">Juanita Peláez</text>
+            <text x="110" y="110" text-anchor="middle" fill="#d4af37" font-family="sans-serif" letter-spacing="4" font-size="9" font-weight="bold">VISIÓN</text>
+          </svg>
+        `
+      }
+    ];
+
+    let currentAct = 0;
+    let storyInterval = null;
+
+    function setStoryAct(index) {
+      if (!storyActs[index]) return;
+      currentAct = index;
+      const act = storyActs[index];
+
+      // Actualizar barra de progreso
+      const progressPct = ((index + 1) / storyActs.length) * 100;
+      document.getElementById('story-progress-bar').style.width = `${progressPct}%`;
+
+      // Actualizar botones de actos
+      for (let i = 0; i < storyActs.length; i++) {
+        const btn = document.getElementById(`act-btn-${i}`);
+        if (!btn) continue;
+        if (i === index) {
+          btn.className = `act-btn p-3 rounded-xl bg-dani-dorado/20 border border-dani-dorado text-left transition-all ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`;
+          btn.querySelector('span:first-child').className = 'text-[10px] font-bold uppercase text-dani-brillo block';
+          btn.querySelector('span:last-child').className = 'text-xs font-semibold text-white';
+        } else {
+          btn.className = `act-btn p-3 rounded-xl bg-white/5 border border-white/10 hover:border-dani-dorado/40 text-left transition-all ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`;
+          btn.querySelector('span:first-child').className = 'text-[10px] font-bold uppercase text-dani-marfil/60 block';
+          btn.querySelector('span:last-child').className = 'text-xs font-semibold text-dani-marfil';
+        }
+      }
+
+      // Actualizar contenido del escenario
+      document.getElementById('story-act-badge').textContent = act.badge;
+      document.getElementById('story-camera-badge').textContent = act.camera;
+      document.getElementById('story-act-title').textContent = act.title;
+      document.getElementById('story-act-desc').textContent = act.desc;
+      document.getElementById('story-act-quote').textContent = act.quote;
+      document.getElementById('story-visual-svg').innerHTML = act.svg;
+    }
+
+    function nextStoryAct() {
+      setStoryAct((currentAct + 1) % storyActs.length);
+    }
+
+    function prevStoryAct() {
+      setStoryAct((currentAct - 1 + storyActs.length) % storyActs.length);
+    }
+
+    function toggleAutoplayStory() {
+      const btnText = document.getElementById('text-autoplay');
+      if (storyInterval) {
+        clearInterval(storyInterval);
+        storyInterval = null;
+        btnText.textContent = 'Reproducir Guion';
+      } else {
+        nextStoryAct();
+        storyInterval = setInterval(nextStoryAct, 3800);
+        btnText.textContent = 'Pausar Guion';
+        showToast('Reproduciendo Storyboard', 'Avance automático cada 3.8 segundos.');
+      }
+    }
+
+    // Inicializar Acto 1
+    setStoryAct(0);
+
+    // Soporte táctil (Swipe) en el escenario del Storyboard para móviles y tablets
+    const storyStageCard = document.getElementById('story-stage-card');
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    if (storyStageCard) {
+      storyStageCard.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      storyStageCard.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          if (deltaX < 0) nextStoryAct();
+          else prevStoryAct();
+        }
+      }, { passive: true });
+    }
+
+    // 9. FILTRO DE MATRIZ DE TENDENCIAS
+    function filterTrends(filter) {
+      ['all', 'pasado', 'presente', 'futuro'].forEach(f => {
+        const btn = document.getElementById(`trend-filter-${f}`);
+        if (f === filter) {
+          btn.className = 'trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-brand-vinotinto text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'trend-filter-btn px-5 py-2 rounded-full text-xs font-bold bg-white text-brand-texto border border-brand-vinotinto/15 hover:bg-brand-beigeDark transition-all';
+        }
+      });
+
+      const cards = document.querySelectorAll('.trend-card');
+      cards.forEach(card => {
+        if (filter === 'all' || card.dataset.trend === filter) {
+          card.classList.remove('hidden');
+          card.classList.add('flex');
+        } else {
+          card.classList.add('hidden');
+          card.classList.remove('flex');
+        }
+      });
+    }
+
+    // 10. LABORATORIO INTERACTIVO DE LEYES DE LA GESTALT
+    const gestaltData = {
+      'figura-fondo': {
+        tag: 'Contraste Luminoso & Jerarquía',
+        title: 'Figura - Fondo: El brillo de Dani guía la mirada',
+        desc: 'El cerebro humano separa de inmediato el objeto protagonista (figura) del entorno que lo rodea (fondo). Al situar el resplandor dorado (#d4af37 / #e7c870) de Dani sobre un fondo oscuro profundo (#0d1015) —o el vinotinto sobre beige (#f4ede4)— logramos una lectura instantánea sin esfuerzo visual.',
+        impact: 'Reduce la fatiga ocular en pacientes con sensibilidad a la luz y jerarquiza los llamados a la acción en entornos digitales.',
+        svg: `
+          <svg viewBox="0 0 260 180" class="w-full max-w-xs">
+            <defs>
+              <radialGradient id="gFig" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#e7c870" stop-opacity="0.95"/>
+                <stop offset="65%" stop-color="#d4af37" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#0d1015" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="260" height="180" rx="16" fill="#0d1015"/>
+            <circle cx="130" cy="90" r="72" fill="url(#gFig)"/>
+            <circle cx="130" cy="90" r="32" fill="#d4af37" stroke="#f5f1e6" stroke-width="2.5"/>
+            <text x="130" y="94" text-anchor="middle" fill="#0d1015" font-size="10" font-weight="bold">FIGURA</text>
+            <text x="130" y="162" text-anchor="middle" fill="#f5f1e6" opacity="0.6" font-size="9" letter-spacing="2">FONDO OSCURO (#0d1015)</text>
+          </svg>
+        `
+      },
+      'cierre': {
+        tag: 'Completitud Perceptiva',
+        title: 'Ley de Cierre: La estrella superior y los trazos de la mirada',
+        desc: 'Nuestra mente completa figuras abiertas o trazos discontinuos para percibir formas familiares. La estrella luminosa superior del logotipo junto a los trazos caligráficos abiertos de «Juanita Peláez» evocan de forma sutil un destello sobre unas gafas, dando origen visual a Dani.',
+        impact: 'Genera recordación visual inmediata y conecta el isotipo estático con el personaje 3D sin recargar el diseño.',
+        svg: `
+          <svg viewBox="0 0 260 180" class="w-full max-w-xs">
+            <rect width="260" height="180" rx="16" fill="#0d1015"/>
+            <path d="M130 22 L134 36 L148 40 L134 44 L130 58 L126 44 L112 40 L126 36 Z" fill="#e7c870"/>
+            <path d="M55 92 A30 30 0 1 1 110 110" fill="none" stroke="#e7c870" stroke-width="4" stroke-linecap="round"/>
+            <path d="M150 110 A30 30 0 1 1 205 92" fill="none" stroke="#e7c870" stroke-width="4" stroke-linecap="round"/>
+            <path d="M114 98 Q130 90 146 98" fill="none" stroke="#dd7a22" stroke-width="3.5" stroke-linecap="round"/>
+            <text x="130" y="160" text-anchor="middle" fill="#e7c870" font-size="9" letter-spacing="1.5">ESTRELLA GUÍA + TRAZOS ABIERTOS DE LENTES</text>
+          </svg>
+        `
+      },
+      'continuidad': {
+        tag: 'Recorrido Visual Fluido',
+        title: 'Ley de Continuidad: De la estrella superior hacia la marca',
+        desc: 'Los elementos dispuestos en una línea o curva suave son percibidos como una unidad conectada. El destello de la estrella superior (Dani) y la inclinación ascendente de la firma caligráfica conducen naturalmente la mirada hacia la palabra «Visión».',
+        impact: 'Establece una jerarquía de lectura intuitiva en redes sociales, pendones de la sede en Las Ferias y este micrositio.',
+        svg: `
+          <svg viewBox="0 0 260 180" class="w-full max-w-xs">
+            <rect width="260" height="180" rx="16" fill="#0d1015"/>
+            <path d="M44 122 C 90 115, 130 62, 212 52" fill="none" stroke="#d4af37" stroke-width="3" stroke-dasharray="6 4"/>
+            <path d="M44 106 L47 118 L59 121 L47 124 L44 136 L41 124 L29 121 L41 118 Z" fill="#e7c870"/>
+            <polygon points="215,52 203,47 206,59" fill="#e7c870"/>
+            <text x="130" y="158" text-anchor="middle" fill="#f5f1e6" opacity="0.8" font-size="9" letter-spacing="1.5">FLUJO VISUAL: ESTRELLA (DANI) → MARCA</text>
+          </svg>
+        `
+      },
+      'similitud': {
+        tag: 'Cohesión del Sistema de Marca',
+        title: 'Proximidad y Similitud: Unidad entre Óptica y Universo 3D',
+        desc: 'Agrupamos los servicios familiares por proximidad espacial y vinculamos visualmente la identidad tradicional (vinotinto/naranja/beige) con el universo 3D de Dani mediante la similitud de temperaturas cálidas (dorado y marfil).',
+        impact: 'Evita que Dani parezca un personaje ajeno a la óptica; el usuario lo percibe inmediatamente como parte de la familia Juanita Peláez Visión.',
+        svg: `
+          <svg viewBox="0 0 260 180" class="w-full max-w-xs">
+            <rect width="260" height="180" rx="16" fill="#0d1015"/>
+            <circle cx="72" cy="75" r="16" fill="#7c2033" stroke="#f5f1e6" stroke-width="1.5"/>
+            <circle cx="110" cy="75" r="16" fill="#dd7a22" stroke="#f5f1e6" stroke-width="1.5"/>
+            <circle cx="150" cy="75" r="16" fill="#d4af37" stroke="#f5f1e6" stroke-width="1.5"/>
+            <circle cx="188" cy="75" r="16" fill="#e7c870" stroke="#f5f1e6" stroke-width="1.5"/>
+            <rect x="48" y="48" width="164" height="54" rx="27" fill="none" stroke="#f5f1e6" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+            <text x="130" y="138" text-anchor="middle" fill="#e7c870" font-size="9" letter-spacing="1.5">ARMONÍA DE TONOS CÁLIDOS AGRUPADOS</text>
+          </svg>
+        `
+      }
+    };
+
+    function selectGestalt(key) {
+      ['figura-fondo', 'cierre', 'continuidad', 'similitud'].forEach(k => {
+        const btn = document.getElementById(`gestalt-btn-${k}`);
+        if (k === key) {
+          btn.className = 'gestalt-btn p-4 rounded-2xl bg-brand-vinotinto text-white text-left transition-all shadow-md';
+          btn.querySelector('span:first-child').className = 'text-[11px] uppercase tracking-wider opacity-80 block';
+          btn.querySelector('span:last-child').className = 'font-bold text-sm sm:text-base text-white';
+        } else {
+          btn.className = 'gestalt-btn p-4 rounded-2xl bg-brand-beige/70 text-brand-texto hover:bg-brand-beigeDark text-left transition-all';
+          btn.querySelector('span:first-child').className = 'text-[11px] uppercase tracking-wider text-brand-naranja font-semibold block';
+          btn.querySelector('span:last-child').className = 'font-bold text-sm sm:text-base text-brand-vinotinto';
+        }
+      });
+
+      const g = gestaltData[key];
+      document.getElementById('gestalt-tag').textContent = g.tag;
+      document.getElementById('gestalt-title').textContent = g.title;
+      document.getElementById('gestalt-desc').textContent = g.desc;
+      document.getElementById('gestalt-impact').textContent = g.impact;
+      document.getElementById('gestalt-diagram-box').innerHTML = g.svg;
+    }
+
+    // Inicializar Figura-Fondo por defecto
+    selectGestalt('figura-fondo');
+
+    // 11. MODALES DE ESPECIFICACIONES DE PLACEHOLDERS Y CRÉDITOS ACADÉMICOS
+    const modalEl = document.getElementById('info-modal');
+
+    function openSlotSpecsModal(slotNum) {
+      const specs = {
+        1: {
+          badge: 'Identidad Corporativa · Logotipo',
+          title: 'Logotipo Oficial de Juanita Peláez Visión',
+          html: `
+            <p><strong>Archivo recomendado:</strong> PNG con fondo transparente (canal alfa) o SVG vectorial.</p>
+            <p><strong>Dimensiones ideales:</strong> 1200 × 600 px (relación 2:1 horizontal).</p>
+            <p><strong>Elementos clave:</strong> Estrella luminosa en la parte superior (de donde nace Dani), firma caligráfica «Juanita Peláez» en vinotinto (#7c2033) y «Visión» en palo seco geométrico.</p>
+          `
+        },
+        2: {
+          badge: 'Punto de Venta · Las Ferias',
+          title: 'Fotografía Sede Barrio Las Ferias (Ibagué)',
+          html: `
+            <p><strong>Archivo recomendado:</strong> JPG o WebP optimizado en alta definición.</p>
+            <p><strong>Dimensiones ideales:</strong> 1200 × 900 px (formato 4:3 horizontal).</p>
+            <p><strong>Sugerencia de encuadre:</strong> Fotografía luminosa de la sede abierta en 2025 en el Barrio Las Ferias, exhibidor de monturas o atención personalizada al cliente.</p>
+          `
+        },
+        3: {
+          badge: 'Lanzamiento 3D · Mascota Oficial',
+          title: 'Render Principal 3D de «Dani: Enciende tu mirada»',
+          html: `
+            <p><strong>Archivo recomendado:</strong> PNG de alta calidad o WebP (1920 × 1080 px).</p>
+            <p><strong>Concepto:</strong> Personaje 3D nacido de la estrella superior del logotipo, iluminado con tonos dorados (#d4af37 / #e7c870) y marfil (#f5f1e6) sobre escenario oscuro (#0d1015).</p>
+          `
+        },
+        4: {
+          badge: 'Dirección de Arte · Renders 3D',
+          title: 'Guía de Planos Cinematográficos de Dani 3D',
+          html: `
+            <ul class="list-disc pl-5 space-y-2">
+              <li><strong>Plano General (1080 × 1350 px):</strong> Cuerpo completo de Dani iluminando su entorno oscuro.</li>
+              <li><strong>Plano Medio (1080 × 1350 px):</strong> Dani interactuando con monturas o lentes formulados.</li>
+              <li><strong>Plano Detalle (1080 × 1350 px):</strong> Primer plano de la mirada expresiva, materiales dorados y reflejos de luz.</li>
+            </ul>
+          `
+        }
+      };
+
+      const item = specs[slotNum];
+      document.getElementById('modal-badge').textContent = item.badge;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-body').innerHTML = item.html;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function openCreditsModal() {
+      document.getElementById('modal-badge').textContent = 'Ficha Académica · Universidad del Tolima';
+      document.getElementById('modal-title').textContent = 'Estrategia de Marca y Contenidos Digitales';
+      document.getElementById('modal-body').innerHTML = `
+        <p><strong>Marca analizada:</strong> Juanita Peláez Visión (Óptica familiar en el Barrio Las Ferias, Ibagué, Tolima).</p>
+        <p><strong>Lanzamiento creativo:</strong> Mascota 3D «Dani: Enciende tu mirada», nacida de la estrella superior del logotipo.</p>
+        <p><strong>Autor del proyecto:</strong> Yulian Santiago Torres Hoya.</p>
+        <p><strong>Institución:</strong> Universidad del Tolima · Ibagué, Colombia.</p>
+      `;
+      modalEl.classList.remove('hidden');
+      modalEl.classList.add('flex');
+    }
+
+    function closeModal() {
+      modalEl.classList.add('hidden');
+      modalEl.classList.remove('flex');
+    }
+
+    // Cerrar modal al hacer clic fuera
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeModal();
+    });
+
+    // 12. INTERSECTION OBSERVER PARA ANIMACIONES SUAVES AL HACER SCROLL
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
